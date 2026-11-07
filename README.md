@@ -1,5 +1,9 @@
 # CosmoSim Web Site
 
+This repo is an internal version of the wiki.
+The repo is hosted on git.ntnu.no.
+The original version is hosted publicly at github.
+
 
 # Subtrees
 
