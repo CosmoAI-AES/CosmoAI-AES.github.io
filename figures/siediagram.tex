@@ -1,0 +1,47 @@
+\documentclass{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+
+% \title{SIE Roulette Documentation}
+% \author{Martin Holten Enoksen}
+
+\def\pb#1#2{\parbox{#1}{\centering #2}}
+
+
+\begin{document}
+
+\begin{tikzpicture}
+    \tikzstyle{function}=[draw,rounded corners,fill=blue!25]
+    \tikzstyle{functionC}=[draw,rounded corners,fill=red!25]
+    \tikzstyle{dat}=[font=\itshape]
+    \tikzstyle{arrow}=[draw,thick,->]
+    \node (opt) [function] {\pb{35mm}{optimize\_function + dependencies}} ;
+    \node (gtg) [function, right of=opt,node distance=38mm] {\pb{22mm}{der\_1 der\_2}} ;
+    \node (fec) [function, below of=opt,node distance=15mm] {\pb{22mm}{find\_exp\_cof}} ;
+    \node (expcof) [dat, right of=fec,node distance=37mm] {\pb{24mm}{exponents\_list coefficients\_list}} ;
+    \node (der) [dat, below of=expcof] {\pb{22mm}{derivatives}} ;
+    \node (psi) [functionC, right of=expcof,node distance=28mm] {\pb{13mm}{psi\_der}};
+    \node (amp) [functionC, right of=psi,node distance=30mm] {\pb{35mm}{amplitude\_calculator}};
+    \node (fraff) [function, right of=gtg,node distance=50mm] {\pb{65mm}{find\_roulette\_amplitude\_from\_formula + dependencies}};
+    \node (fraffout) [dat, right of=amp,node distance=37mm] {\pb{22mm}{exponents\_a, coefficients\_a, exponents\_b...}} ;
+
+    \path [arrow] (opt) -> (gtg) ;
+    \path [arrow] (gtg) -> (fec) ;
+    \path [arrow] (fec) -> (expcof) ;
+    \path [arrow] (fec) -> (der) ;
+    \path [arrow] (expcof) -> (psi) ;
+    \path [arrow] (der) -> (psi) ;
+    \path [arrow] (der) -> (amp) ;
+    \path [arrow] (fraff) -> (fraffout) ;
+    \path [arrow] (fraffout) -> (amp) ;
+    %Adding figure text
+    
+\end{tikzpicture}
+
+
+\end{document}
