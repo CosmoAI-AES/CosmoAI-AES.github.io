@@ -3,7 +3,7 @@
 name: Jupyter Book (via myst) GitHub Pages Deploy
 on:
   push:
-    branches: [main,master]
+    branches: []
 env:
   # `BASE_URL` determines, relative to the root of the domain.
   # E.g., if your site lives at `https://mydomain.org/myproject`, set `BASE_URL=/myproject`.
