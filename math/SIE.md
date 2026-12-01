@@ -259,7 +259,7 @@ The other two cases can be proved analogously.
 
 ## Higher-order derivatives
 
-To find higher order derivatives we use the 2ne order derivatives
+To find higher order derivatives we use the 2nd order derivatives
 as a starting point.
 We see that all these derivatives have the form
 ```{math}
