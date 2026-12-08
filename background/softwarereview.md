@@ -17,8 +17,7 @@ standard package. The principal research codes available at that time
 were gravlens/lensmodel, Lenstool, LensPerfect, glafic, PixeLens,
 SimpLens, Lensview, and GRALE. Educational packages included GravLensHD,
 G-Lens, Gravitational Lensing, lens, and MOWGLI.
-[\[arxiv.org\]](https://arxiv.org/abs/1206.4382),
-[\[arxiv.org\]](https://arxiv.org/html/1206.4382v2)
+[@10.1016/j.newar.2013.05.001]
 
 Among the classical research packages, gravlens and lensmodel developed
 by [Charles
