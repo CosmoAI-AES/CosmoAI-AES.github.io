@@ -173,7 +173,7 @@ We have
 Using the fact that $R^2=x^2+y^2$ we get
 \begin{equation}
     T =
-    =  \frac{R}{\sqrt{f^2y^2+x^2}}
+      \frac{R}{\sqrt{f^2y^2+x^2}}
     - \frac{R}{\sqrt{x^2 + f^2y^2}} = 0,
 \end{equation}
 as required.
