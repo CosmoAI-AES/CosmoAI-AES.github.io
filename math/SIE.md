@@ -81,6 +81,8 @@ We also define the following shorthands:
     R'&  = \sqrt{x'^2+f^2y'^2}
 \end{aligned}
 ```
+Elementary identities for the rotated frame are given in
+[](#rotation-identity).
 We will need the following lemma.
 
 (lem-rprime)=
