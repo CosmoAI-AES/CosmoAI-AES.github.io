@@ -39,9 +39,9 @@ project:
           children:
           - file: math/SIE.md
             children:
-            - file: math/RotationIdentity.md
             - file: math/Differentiating SIE Approach 1.md
             - file: math/SIE-higher.md
+            - file: math/RotationIdentity.md
         - file: math/Roulette.md
           children:
           - file: math/RouletteOriginal.md
