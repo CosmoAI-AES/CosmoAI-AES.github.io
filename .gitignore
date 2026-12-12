@@ -2,6 +2,7 @@
 _site
 Gemfile.lock
 /*.pdf
+pdf/*.pdf
 
 # MyST build outputs
 _build

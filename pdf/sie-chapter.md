@@ -14,14 +14,14 @@ parts:
     used throughout the calculations.
 ---
 
-:::{include} math/SIE.md
+:::{include} ../math/SIE.md
 :::
 
-:::{include} math/Differentiating SIE Approach 1.md
+:::{include} ../math/Differentiating SIE Approach 1.md
 :::
 
-:::{include} math/SIE-higher.md
+:::{include} ../math/SIE-higher.md
 :::
 
-:::{include} math/RotationIdentity.md
+:::{include} ../math/RotationIdentity.md
 :::

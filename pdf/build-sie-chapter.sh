@@ -6,8 +6,7 @@
 #
 # The export is defined in the frontmatter of sie-chapter.md, which
 # pulls in the chapter pages with {include} directives.  The PDF is
-# written to sie-chapter.pdf in the repository root.  Note that PDFs
-# in the repository root are gitignored, as build artifacts.
+# written to sie-chapter.pdf in this directory (pdf/).
 #
 # Requirements:
 #   - Node.js >= 18 and npm (the MyST CLI is fetched with npx)
