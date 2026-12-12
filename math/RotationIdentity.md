@@ -8,7 +8,7 @@ title: A Rotation Identity
 Calculations on the SIE potential, e.g. the proof of
 [](#theorem-sie-deflection), rotate the co-ordinate system by an
 angle $\lambda$.
-This page records an elementary identity for such rotations, as
+This page records two elementary identities for such rotations, as
 used in [](#sie-approach-1) and [](#proof-sie-higher).
 
 Let
@@ -29,6 +29,8 @@ R^2 = x^2 + y^2
 We claim that
 ```{math}
 R^2\cos\lambda = \theta_1x+\theta_2y
+\\
+R^2\sin\lambda = \theta_2x-\theta_1y
 ```
 :::
 
@@ -43,6 +45,19 @@ Expanding $x$ and $y$ in terms of $\theta_1$ and $\theta_2$,
 &= \theta_1^2\cos\lambda + \theta_1\theta_2\sin\lambda
  - \theta_1\theta_2\sin\lambda + \theta_2^2\cos\lambda \\
 &= (\theta_1^2 + \theta_2^2)\cos\lambda.
+\end{aligned}
+```
+
+and similarly
+
+```{math}
+\begin{aligned}
+\theta_2 x - \theta_1 y
+&= \theta_2(\theta_1\cos\lambda + \theta_2\sin\lambda)
+ - \theta_1(-\theta_1\sin\lambda + \theta_2\cos\lambda) \\
+&= \theta_1\theta_2\cos\lambda + \theta_2^2\sin\lambda
+ + \theta_1^2\sin\lambda - \theta_1\theta_2\cos\lambda \\
+&= (\theta_1^2 + \theta_2^2)\sin\lambda.
 \end{aligned}
 ```
 
@@ -61,10 +76,12 @@ x^2 + y^2
 \end{aligned}
 ```
 
-so $R^2 = \theta_1^2 + \theta_2^2$. Combining the two computations,
+so $R^2 = \theta_1^2 + \theta_2^2$. Combining the computations,
 
 ```{math}
-\theta_1 x + \theta_2 y = (\theta_1^2 + \theta_2^2)\cos\lambda = R^2\cos\lambda,
+\theta_1 x + \theta_2 y = R^2\cos\lambda
+\quad\text{and}\quad
+\theta_2 x - \theta_1 y = R^2\sin\lambda,
 ```
 
 as claimed.

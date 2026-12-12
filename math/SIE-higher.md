@@ -63,50 +63,65 @@ We have
 ```{math}
 \begin{aligned}
     \frac{\partial}{\partial \theta_1} R^2R'
-    = \frac{2R^2R'^2\theta_1 + R^4\theta_1}{R^2R'}
+    = \frac{3R^2R'^2\theta_1 + R^2xyf'^2\theta_2}{R^2R'}
 \end{aligned}
 ```
 and
 ```{math}
 \begin{aligned}
     \frac{\partial}{\partial \theta_2} R^2R'
-    = \frac{2R^2R'^2\theta_2 + R^4\theta_2}{R^2R'}
+    = \frac{3R^2R'^2\theta_2 - R^2xyf'^2\theta_1}{R^2R'}
 \end{aligned}
 ```
 :::
 
 ::: {prf:proof}
-We have
+By the chain rule,
 ```{math}
 \begin{aligned}
     \frac{\partial}{\partial \theta_1} R^2R'
     & = 2RR'\frac{\theta_1}{R} 
     + R^2\frac{x}{R'}\frac{\partial x}{\partial \theta_1}
-    + R^2\frac{y}{R'}\frac{\partial y}{\partial \theta_1}
+    + R^2\frac{f^2y}{R'}\frac{\partial y}{\partial \theta_1}
     \\&= 2R'\theta_1
-    + R^2\frac{x}{R'}\cos\lambda_L
-    - R^2\frac{y}{R'}\sin\lambda_L
-    \\&= 2R'\theta_1
-    + \frac{R^2}{R'}\theta_1
-    \\&= \frac{2R^2R'^2\theta_1 + R^4\theta_1}{R^2R'}
+    + \frac{R^2}{R'}(x\cos\lambda_L - f^2y\sin\lambda_L).
 \end{aligned}
 ```
-and
+Using the identities of [](#lem-rotation), we get
+```{math}
+\begin{aligned}
+    R^2(x\cos\lambda_L - f^2y\sin\lambda_L)
+    &= x(\theta_1x+\theta_2y) - f^2y(\theta_2x-\theta_1y) \\
+    &= \theta_1(x^2+f^2y^2) + \theta_2xy(1-f^2) \\
+    &= \theta_1R'^2 + \theta_2xyf'^2,
+\end{aligned}
+```
+and hence
+```{math}
+\begin{aligned}
+    \frac{\partial}{\partial \theta_1} R^2R'
+    & = 2R'\theta_1
+    + \frac{\theta_1R'^2 + \theta_2xyf'^2}{R'} \\
+    & = \frac{3R^2R'^2\theta_1 + R^2xyf'^2\theta_2}{R^2R'}.
+\end{aligned}
+```
+The computation for $\theta_2$ is analogous, using
+```{math}
+\begin{aligned}
+    R^2(x\sin\lambda_L + f^2y\cos\lambda_L)
+    &= x(\theta_2x-\theta_1y) + f^2y(\theta_1x+\theta_2y) \\
+    &= \theta_2R'^2 - \theta_1xyf'^2,
+\end{aligned}
+```
+which gives
 ```{math}
 \begin{aligned}
     \frac{\partial}{\partial \theta_2} R^2R'
-    & = 2RR'\frac{\theta_2}{R} 
-    + R^2\frac{x}{R'}\frac{\partial x}{\partial \theta_2}
-    + R^2\frac{y}{R'}\frac{\partial y}{\partial \theta_2}
-    \\& = 2R'\theta_2
-    + R^2\frac{x}{R'}\sin\lambda_L
-    + R^2\frac{y}{R'}\cos\lambda_L
-    \\& = 2R'\theta_2
-    + \frac{R^2}{R'}\theta_2
-    \\&= \frac{2R^2R'^2\theta_2 + R^4\theta_2}{R^2R'}
+    & = 2R'\theta_2
+    + \frac{\theta_2R'^2 - \theta_1xyf'^2}{R'} \\
+    & = \frac{3R^2R'^2\theta_2 - R^2xyf'^2\theta_1}{R^2R'}.
 \end{aligned}
 ```
-which gives the lemma.
 :::
 
 ::: {prf:proof} of [](#theorem-sie-higher)
@@ -128,7 +143,7 @@ We write
              - t(R^2R')^{t-1} \big(\frac{\partial}{\partial \theta_1} R^2R'\big)g(\theta_1,\theta_2)}
          {(R^2R')^{2t}}
     \\ & = \frac{\frac{\partial}{\partial \theta_1}g(\theta_1,\theta_2)(R^2R')^{2}
-             - t\big(2R^2R'^2\theta_1 + R^4\theta_1\big)g(\theta_1,\theta_2)}
+             - t\big(3R^2R'^2\theta_1 + R^2xyf'^2\theta_2\big)g(\theta_1,\theta_2)}
          {(R^2R')^{t+2}}
 \end{aligned}
 ```
@@ -138,7 +153,7 @@ Using the notation of [](#lemma-derg), we get
     \frac{\partial}{\partial \theta_1}
     \frac{g(\theta_1,\theta_2)}{(R^2R')^t}
     & = \frac{g_1(\theta_1,\theta_2)(R^2R')
-             - t\big(2R^2R'^2\theta_1 + R^4\theta_1\big)g(\theta_1,\theta_2)}
+             - t\big(3R^2R'^2\theta_1 + R^2xyf'^2\theta_2\big)g(\theta_1,\theta_2)}
          {(R^2R')^{t+2}}
 \end{aligned}
 ```
