@@ -220,7 +220,6 @@ Rearranging, we get
     \frac{\cos\lambda_L}{\sqrt{f^2R^2 + f'^2x^2}}\cdot
     x \frac{\theta_1}{R^2}
     \\&+
-    
     \frac{\sin^2\lambda_L}{\sqrt{R^2 - f'^2 y^2}}
     +
     \frac{\sin\lambda_L}{\sqrt{R^2 - f'^2 y^2}}\cdot
