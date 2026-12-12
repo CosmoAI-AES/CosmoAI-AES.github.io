@@ -27,7 +27,7 @@ The lens potential of SIE is given as (see [](#sie)):
 ```
 where $(\theta,\phi)$ are the polar coordinates in the lens plane,
 whereas $\lambda_L$ is the orientation of the ellipse.
-That is, the major axis of the ellipse is $\theta$ from the $x$-axis,
+That is, the major axis of the ellipse is $\lambda_L$ from the $x$-axis,
 counter-clockwise.
 Thus $\lambda_L$ is constant across the image.
 In the following, we write
@@ -38,23 +38,23 @@ $f' =\sqrt{1-f^2}$ as a shorthand.
 For the SIE lens at orientation $\lambda_L$, we have
 ```{math}
 \begin{aligned}
-  \frac{d}{dx}\psi^{\mathrm{R}}(x,y) = 
+  \frac{d}{d\theta_1}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   & \bigg(
-    \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x\cos\lambda_L+y\sin\lambda_L}{R}\right)
-    \\& -\sin\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{-x\sin\lambda_L+y\cos\lambda_L}{R}\right)
+    \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)
+    \\& -\sin\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{-\theta_1\sin\lambda_L+\theta_2\cos\lambda_L}{R}\right)
   \bigg)
 \end{aligned}
 ```
 and
 ```{math}
 \begin{aligned}
-  \frac{d}{dy}\psi^{\mathrm{R}}(x,y) = 
+  \frac{d}{d\theta_2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   &\bigg(
-    \sin\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x\cos\lambda_L+y\sin\lambda_L}{R}\right)
+    \sin\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)
   \\&
-    +\cos\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{-x\sin\lambda_L+y\cos\lambda_L}{R}\right) 
+    +\cos\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{-\theta_1\sin\lambda_L+\theta_2\cos\lambda_L}{R}\right) 
   \bigg)
 \end{aligned}
 ```
@@ -66,19 +66,19 @@ See [](#sie-approach-1).
 
 When we proved [](#theorem-sie-deflection), we rotated the co-ordinate by
 an angle $\lambda_L$, and this rotated frame remains important.
-Given a point $(x,y)$, we write $(x',y')$ for the co-ordinates in the rotated
+Given a point $(\theta_1,\theta_2)$, we write $(x,y)$ for the co-ordinates in the rotated
 frame, i.e.
 ```{math}
 \begin{aligned}
-    x' & = \cos{\lambda_L}\cdot x+\sin{\lambda_L}\cdot y \\
-    y' & = -\sin{\lambda_L}\cdot x +\cos{\lambda_L}\cdot y 
+    x & = \cos{\lambda_L}\cdot \theta_1+\sin{\lambda_L}\cdot \theta_2 \\
+    y & = -\sin{\lambda_L}\cdot \theta_1 +\cos{\lambda_L}\cdot \theta_2 
 \end{aligned}
 ```
 We also define the following shorthands:
 ```{math}
 \begin{aligned}
-    R & =\sqrt{x^2+y^2} \\
-    R'&  = \sqrt{x'^2+f^2y'^2}
+    R & =\sqrt{\theta_1^2+\theta_2^2} \\
+    R'&  = \sqrt{x^2+f^2y^2}
 \end{aligned}
 ```
 Elementary identities for the rotated frame are given in
@@ -88,23 +88,23 @@ We will need the following lemma.
 (lem-rprime)=
 ::: {prf:lemma}
 ```{math}
-    R' = \sqrt{x'^2+f^2y'^2}
-    =\sqrt{f^2R^2+f'^2x'^2}=\sqrt{R^2-f'^2y'^2}
+    R' = \sqrt{x^2+f^2y^2}
+    =\sqrt{f^2R^2+f'^2x^2}=\sqrt{R^2-f'^2y^2}
 ```
 :::
 
 ::: {prf:proof}
-Since $(x',y')$ is a rotation of $(x,y)$, the vector norms
+Since $(x,y)$ is a rotation of $(\theta_1,\theta_2)$, the vector norms
 are equal, and thus
-$$R^2 = x^2 + y^2 = x'^2 + y'^2.$$
+$$R^2 = \theta_1^2 + \theta_2^2 = x^2 + y^2.$$
 
 It follows that
-$$ f^2R^2 + f'^2x'2 = f^2x'^2 + f^2y'^2 + x'^2 - f^2x'^2 
-                 = x'^2 + f^2y'^2,$$
+$$ f^2R^2 + f'^2x^2 = f^2x^2 + f^2y^2 + x^2 - f^2x^2 
+                 = x^2 + f^2y^2,$$
 which proves the middle equality.
 Similarly,
-$$ R^2 - f'^2y'2 = x'^2 + y'^2 - y'^2 + f^2y'^2 
-                 = x'^2 + f^2y'^2,$$
+$$ R^2 - f'^2y^2 = x^2 + y^2 - y^2 + f^2y^2 
+                 = x^2 + f^2y^2,$$
 which proves the last equality.
 
 
@@ -118,28 +118,28 @@ Now we can formulate the second derivatives, as follows.
 The second derivatives of SIE are given as
 ```{math}
 \begin{aligned}
-    \partial_1^2\psi(x,y)
-    & = \theta_E\sqrt{f}\cdot\frac{y^2}{R^2R'}
+    \partial_1^2\psi(\theta_1,\theta_2)
+    & = \theta_E\sqrt{f}\cdot\frac{\theta_2^2}{R^2R'}
     \\
-    \partial_1\partial_2\psi(x,y)
-    & = \theta_E\sqrt{f}\cdot\frac{-xy}{R^2R'}
+    \partial_1\partial_2\psi(\theta_1,\theta_2)
+    & = \theta_E\sqrt{f}\cdot\frac{-\theta_1\theta_2}{R^2R'}
     \\
-    \partial^2_2\psi(x,y)
-    &= \theta_E\sqrt{f}\cdot\frac{x^2}{R^2R'}
+    \partial^2_2\psi(\theta_1,\theta_2)
+    &= \theta_E\sqrt{f}\cdot\frac{\theta_1^2}{R^2R'}
 \end{aligned}
 ```
 :::
 
 ::: {prf:proof}
-We start by finding $\partial_1^2\psi(x,y)$.
-Rewriting the first derivative using $(x',y')$, we have
+We start by finding $\partial_1^2\psi(\theta_1,\theta_2)$.
+Rewriting the first derivative using the rotated co-ordinates $(x,y)$, we have
 ```{math}
 \begin{aligned}
-  \frac{\partial}{\partial x}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial}{\partial \theta_1}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   & \bigg(
-    \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x'}{R}\right)
-    \\& -\sin\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{y'}{R}\right)
+    \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
+    \\& -\sin\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{y}{R}\right)
   \bigg)
 \end{aligned}
 ```
@@ -147,84 +147,84 @@ Differentiating, we have
 ```{math}
 :label: sie-diff-x2
 \begin{aligned}
-  \frac{\partial^2}{\partial x^2}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial^2}{\partial \theta_1^2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   & \bigg(
-    \cos\lambda_L\cdot\frac{\partial}{\partial x}
-    \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x'}{R}\right)
-    \\& -\sin\lambda_L\cdot\frac{\partial}{\partial x}\sin^{-1}\left(f'\cdot\frac{y'}{R}\right)
+    \cos\lambda_L\cdot\frac{\partial}{\partial \theta_1}
+    \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
+    \\& -\sin\lambda_L\cdot\frac{\partial}{\partial \theta_1}\sin^{-1}\left(f'\cdot\frac{y}{R}\right)
   \bigg)
 \end{aligned}
 ```
 Let's differentiate one term at a time.
 For the $\sinh^{-1}$ term (using [](#der-sinh), we have
 ```{math}
-    \frac{\partial}{\partial x}
-    \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x'}{R}\right) =
-    \frac1{\sqrt{1 - \left(\frac{f'}{f}\cdot\frac{x'}{R}\right)^2}}\cdot
-    \frac{f'}{f}\cdot\frac{\partial}{\partial x}\frac{x'}{R}
+    \frac{\partial}{\partial \theta_1}
+    \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right) =
+    \frac1{\sqrt{1 + \left(\frac{f'}{f}\cdot\frac{x}{R}\right)^2}}\cdot
+    \frac{f'}{f}\cdot\frac{\partial}{\partial \theta_1}\frac{x}{R}
 ```
 Expanding and rearranging, we have
 ```{math}
 \begin{aligned}
-    \frac{\partial}{\partial x}
-    \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x'}{R}\right)
+    \frac{\partial}{\partial \theta_1}
+    \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
     &=
     f'\cdot
-    \frac1{\sqrt{f^2 - f'^2\frac{x'^2}{R^2}}}\cdot
-    \frac{\frac{\partial x'}{\partial x}R - x' \frac{\partial R}{\partial x}}{R^2}
+    \frac1{\sqrt{f^2 + f'^2\frac{x^2}{R^2}}}\cdot
+    \frac{\frac{\partial x}{\partial \theta_1}R - x \frac{\partial R}{\partial \theta_1}}{R^2}
     \\&=
     f'\cdot
-    \frac1{\sqrt{f^2 - f'^2\frac{x'^2}{R^2}}}\cdot
-    \frac{\cos\lambda_L\cdot R - x' \frac{x}{R}}{R^2}
+    \frac1{\sqrt{f^2 + f'^2\frac{x^2}{R^2}}}\cdot
+    \frac{\cos\lambda_L\cdot R - x \frac{\theta_1}{R}}{R^2}
 \end{aligned}
 ```
 Similarly, the $\sin^{-1}$ term (using [](#der-sin) gives,
 ```{math}
 \begin{aligned}
-    \frac{\partial}{\partial x}
-    \sin^{-1}\left(f'\cdot\frac{y'}{R}\right)
+    \frac{\partial}{\partial \theta_1}
+    \sin^{-1}\left(f'\cdot\frac{y}{R}\right)
     &=
-    \frac1{\sqrt{1 + \left(f'\cdot\frac{y'}{R}\right)^2}}\cdot
-    f'\cdot\frac{\partial}{\partial x}\frac{y'}{R}
+    \frac1{\sqrt{1 - \left(f'\cdot\frac{y}{R}\right)^2}}\cdot
+    f'\cdot\frac{\partial}{\partial \theta_1}\frac{y}{R}
     \\ &=
     f'\cdot
-    \frac1{\sqrt{1 + f'^2\cdot\frac{y'^2}{R^2}}}\cdot
-    \frac{-\sin\lambda_L\cdot R - y' \frac{x}{R}}{R^2}
+    \frac1{\sqrt{1 - f'^2\cdot\frac{y^2}{R^2}}}\cdot
+    \frac{-\sin\lambda_L\cdot R - y \frac{\theta_1}{R}}{R^2}
 \end{aligned}
 ```
 Combining the two terms into [](#sie-diff-x2), we have 
 ```{math}
 \begin{aligned}
-  \frac{\partial^2}{\partial x^2}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial^2}{\partial \theta_1^2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
   \theta_E\sqrt{f}\cdot
   & \bigg(
     \cos\lambda_L\cdot
-    \frac1{\sqrt{f^2 - f'^2\frac{x'^2}{R^2}}}\cdot
-    \frac{\cos\lambda_L\cdot R - x' \frac{x}{R}}{R^2}
+    \frac1{\sqrt{f^2 + f'^2\frac{x^2}{R^2}}}\cdot
+    \frac{\cos\lambda_L\cdot R - x \frac{\theta_1}{R}}{R^2}
     \\&+
     \sin\lambda_L\cdot
-    \frac1{\sqrt{1 + f'^2\cdot\frac{y'^2}{R^2}}}\cdot
-    \frac{\sin\lambda_L\cdot R + y' \frac{x}{R}}{R^2}
+    \frac1{\sqrt{1 - f'^2\cdot\frac{y^2}{R^2}}}\cdot
+    \frac{\sin\lambda_L\cdot R + y \frac{\theta_1}{R}}{R^2}
   \bigg)
 \end{aligned}
 ```
 Rearranging, we get
 ```{math}
 \begin{aligned}
-  \frac{\partial^2}{\partial x^2}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial^2}{\partial \theta_1^2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
   \theta_E\sqrt{f}\cdot
   & \bigg(
-    \frac{\cos^2\lambda_L}{\sqrt{f^2R^2 - f'^2x'^2}}
+    \frac{\cos^2\lambda_L}{\sqrt{f^2R^2 + f'^2x^2}}
     -
-    \frac{\cos\lambda_L}{\sqrt{f^2R^2 - f'^2x'^2}}\cdot
-    x' \frac{x}{R^2}
+    \frac{\cos\lambda_L}{\sqrt{f^2R^2 + f'^2x^2}}\cdot
+    x \frac{\theta_1}{R^2}
     \\&+
     
-    \frac{\sin^2\lambda_L}{\sqrt{R^2 + f'^2 y'^2}}
+    \frac{\sin^2\lambda_L}{\sqrt{R^2 - f'^2 y^2}}
     +
-    \frac{\sin\lambda_L}{\sqrt{R^2 + f'^2 y'^2}}\cdot
-    y' \frac{x}{R^2}
+    \frac{\sin\lambda_L}{\sqrt{R^2 - f'^2 y^2}}\cdot
+    y \frac{\theta_1}{R^2}
   \bigg)
 \end{aligned}
 ```
@@ -232,26 +232,26 @@ According to [](#lem-rprime), the square roots in the denominators
 are all equal to $R'$.  Furthermore, $\cos^2\lambda+\sin^2\lambda=1$, hence
 ```{math}
 \begin{aligned}
-  \frac{\partial^2}{\partial x^2}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial^2}{\partial \theta_1^2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
   \theta_E\sqrt{f}\cdot
   & \bigg(
     \frac{1}{R'}
     +
-    \frac{\sin\lambda_L\cdot y'-\cos\lambda_L\cdot x'}{R'}
+    \frac{\sin\lambda_L\cdot y-\cos\lambda_L\cdot x}{R'}
     \cdot
-    \frac{x}{R^2}
+    \frac{\theta_1}{R^2}
   \bigg)
 \end{aligned}
 ```
 Now 
-$$\sin\lambda_L\cdot y'-\cos\lambda_L\cdot x' = x$$ 
+$$\sin\lambda_L\cdot y-\cos\lambda_L\cdot x = -\theta_1$$ 
 because it is the inverse rotation by $\lambda_L$, 
 Thus we get
 ```{math}
 \begin{aligned}
-  \frac{\partial^2}{\partial x^2}\psi^{\mathrm{R}}(x,y) 
-  = \theta_E\sqrt{f}\cdot \frac{R^2 - x^2}{R'R^2}
-  = \theta_E\sqrt{f}\cdot \frac{y^2}{R'R^2}
+  \frac{\partial^2}{\partial \theta_1^2}\psi^{\mathrm{R}}(\theta_1,\theta_2) 
+  = \theta_E\sqrt{f}\cdot \frac{R^2 - \theta_1^2}{R'R^2}
+  = \theta_E\sqrt{f}\cdot \frac{\theta_2^2}{R'R^2}
 \end{aligned}
 ```
 q.e.d.
@@ -265,9 +265,10 @@ To find higher order derivatives we use the 2nd order derivatives
 as a starting point.
 We see that all these derivatives have the form
 ```{math}
- \theta_E\sqrt{f}\cdot\frac{g(x,y)}{R^2R'}
+ \theta_E\sqrt{f}\cdot\frac{g(\theta_1,\theta_2)}{R^2R'}
 ```
-where $g(x,y)$ is a monomial in $x$ and $y$.
+where $g(\theta_1,\theta_2)$ is a monomial in the co-ordinates
+$(\theta_1,\theta_2)$ and $(x,y)$.
 
 The following generalisation of this observation is proved under
 [](#proof-sie-higher).
@@ -276,14 +277,14 @@ The following generalisation of this observation is proved under
 ::: {prf:theorem}
 For all $i,j\ge0$ and $i+j>1$, we have
 ```{math}
-  \frac{\partial^{i+j}}{\partial x^i\partial y^j}\psi^{\mathrm{R}}(x,y) 
-  = \theta_E\sqrt{f}\cdot\frac{g(x,y)}{(R^2R')^{2(i+j)-3}}
+  \frac{\partial^{i+j}}{\partial \theta_1^i\partial \theta_2^j}\psi^{\mathrm{R}}(\theta_1,\theta_2) 
+  = \theta_E\sqrt{f}\cdot\frac{g(\theta_1,\theta_2)}{(R^2R')^{2(i+j)-3}}
 ```
-for some function $g(x,y)$ of the polynomial form
+for some function $g(\theta_1,\theta_2)$ of the polynomial form
 ```{math}
 :label: SIE_form
-    g(x,y)
-    = \sum Cx^iy^jx'^ky'^lf^mf'^nR^pR'^q
+    g(\theta_1,\theta_2)
+    = \sum C\theta_1^i\theta_2^jx^ky^lf^mf'^nR^pR'^q
 ```
 with non-negative exponents $i,j,k,l,m,n,p,q$.
 :::
