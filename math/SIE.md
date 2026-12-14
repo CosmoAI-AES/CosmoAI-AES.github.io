@@ -275,10 +275,10 @@ The following generalisation of this observation is proved under
 
 (theorem-sie-higher)=
 ::: {prf:theorem}
-For all $i,j\ge0$ and $i+j>1$, we have
+For all $m,n\ge0$ and $m+n>1$, we have
 ```{math}
-  \frac{\partial^{i+j}}{\partial \theta_1^i\partial \theta_2^j}\psi^{\mathrm{R}}(\theta_1,\theta_2) 
-  = \theta_E\sqrt{f}\cdot\frac{g(\theta_1,\theta_2)}{(R^2R')^{2(i+j)-3}}
+  \frac{\partial^{m+n}}{\partial \theta_1^m\partial \theta_2^n}\psi^{\mathrm{R}}(\theta_1,\theta_2) 
+  = \theta_E\sqrt{f}\cdot\frac{g(\theta_1,\theta_2)}{(R^2R')^{2(m+n)-3}}
 ```
 for some function $g(\theta_1,\theta_2)$ of the polynomial form
 ```{math}
