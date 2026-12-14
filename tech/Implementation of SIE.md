@@ -35,3 +35,7 @@ in two steps
 1.  `symdiff()` computes a dictionary of derivatives using [](#math-sie).
 2.  `thirdworker()` computes a dictionary of amplitudes, using
     [](#def-roulette-original).
+
+::: {note}
+See also the old implementation of [](#sie-roulette-old).
+:::

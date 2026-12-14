@@ -2,8 +2,13 @@
 title: Roulette Amplitudes for the SIE Lens
 ---
 
-(sie-roulette)=
+(sie-roulette-old)=
 # Roulette Amplitudes for the SIE Lens
+
+::: {warning}
+This is out of date, not using the new `fastsie.md` approach
+and Martin's derivation of the lens potential.
+:::
 
 We define a local co-ordinate system aligned with the lens, so that
 the lens orientation is $\theta=0$.  

@@ -293,12 +293,12 @@ Having this carefully described form of each derivative helps speeding
 up the computer implementation.
 While computer algebra is computationally expensive in the general
 case, the transformation from $g()$ to its derivative is comparatively
-fast, and only a very few possible simplifications have to be concidered.
+fast, and only a very few possible simplifications have to be considered.
 The implementation is documented under [](#tech-sie-new).
 
 ## Historical notes
 
-Several attempts were made to device a computationally viable
+Several attempts were made to devise a computationally viable
 differentiation strategy.
 CosmoSim v3.2 used `sympy` for differentiation at canonical orientation
 combined with the chain rule to map the result into the global co-ordinate

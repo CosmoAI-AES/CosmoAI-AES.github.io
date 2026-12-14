@@ -236,6 +236,6 @@ This gives
   \end{bmatrix}
 \end{aligned}
 ```
-Substituting for $(x,y)$ gives the lemma.
+Substituting for $(x,y)$ gives the theorem.
 
 :::
