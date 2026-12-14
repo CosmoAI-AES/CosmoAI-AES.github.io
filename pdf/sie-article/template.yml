@@ -1,0 +1,44 @@
+jtex: v1
+title: KOMA Article
+description: >
+  Minimal KOMA-Script (scrartcl) article template with configurable
+  font size and paper size, based on the plain_latex template.
+version: 1.0.0
+license: LPPL-1.3a
+tags:
+  - article
+  - paper
+files:
+  - template.tex
+doc:
+  - id: title
+    required: true
+  - id: short_title
+  - id: authors
+  - id: date
+  - id: bibliography
+parts:
+  - id: abstract
+    required: false
+options:
+  - id: font_size
+    type: choice
+    description: Base font size, passed to the class as fontsize=<size>.
+    default: 12pt
+    choices:
+      - 10pt
+      - 11pt
+      - 12pt
+  - id: paper_size
+    type: choice
+    description: Paper size passed to the class.
+    default: a4paper
+    choices:
+      - a4paper
+      - letterpaper
+packages:
+  - hyperref
+  - datetime
+  - graphicx
+  - natbib
+myst: v1
