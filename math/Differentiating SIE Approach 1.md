@@ -228,13 +228,14 @@ This gives
   \vec{\alpha}(\theta_1,\theta_2) = 
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   \begin{bmatrix}
-    \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)
-    -\sin\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{-\theta_1\sin\lambda_L+\theta_2\cos\lambda_L}{R}\right) 
+    \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
+    -\sin\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{y}{R}\right) 
     \\
-    \sin\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)
-    +\cos\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{-\theta_1\sin\lambda_L+\theta_2\cos\lambda_L}{R}\right) 
+    \sin\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
+    +\cos\lambda_L\cdot\sin^{-1}\left(f'\cdot\frac{y}{R}\right) 
   \end{bmatrix}
 \end{aligned}
 ```
+Substituting for $(x,y)$ gives the lemma.
 
 :::

@@ -39,7 +39,7 @@ For instance,
    pR^{p-1} \frac{\partial R}{\partial \theta_1} =
    pR^{p-1} \frac{\theta_1}{R}.
 ```
-However, multiplying this by $RR'$ we can write
+However, multiplying the numerator and denominator by $RR'$ we can write
 ```{math}
 \frac{\partial R^p}{\partial \theta_1} =
    \frac{p\theta_1R^pR'}{R^2R'},
@@ -58,6 +58,7 @@ then so has $f(\theta_1,\theta_2)=g(\theta_1,\theta_2)\cdot h(\theta_1,\theta_2)
 Since $g$ and $h$ are polynomials, so is their product.
 :::
 
+(lemma-R2Rp)=
 ::: {prf:lemma}
 We have
 ```{math}
