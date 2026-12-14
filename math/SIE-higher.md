@@ -137,6 +137,8 @@ respect to $\theta_1$.
 If $m=0$, we assume that it holds for $n-1$ and differentiate with
 respect to $\theta_2$.
 
+For the derivative being differentiated, write $t=2(m+n)-3$,
+where $m+n\ge2$ is its total derivative order.
 We write
 ```{math}
 \begin{aligned}

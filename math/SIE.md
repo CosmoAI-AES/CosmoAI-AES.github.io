@@ -28,7 +28,7 @@ The lens potential of SIE is given as (see [](#sie)):
 where $(\theta,\phi)$ are the polar coordinates of the angular
 point $(\theta_1,\theta_2)$,
 whereas $\lambda_L$ is the orientation of the ellipse.
-That is, the major axis of the ellipse is $\lambda_L$ from the $x$-axis,
+That is, the rotated $x$-axis is at an angle $\lambda_L$ from the $x$-axis,
 counter-clockwise.
 Thus $\lambda_L$ is constant across the image.
 In the following, we write
