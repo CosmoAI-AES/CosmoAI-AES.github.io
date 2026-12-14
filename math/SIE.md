@@ -25,7 +25,8 @@ The lens potential of SIE is given as (see [](#sie)):
 \end{split}
 \end{aligned}
 ```
-where $(\theta,\phi)$ are the polar coordinates in the lens plane,
+where $(\theta,\phi)$ are the polar coordinates of the angular
+point $(\theta_1,\theta_2)$,
 whereas $\lambda_L$ is the orientation of the ellipse.
 That is, the major axis of the ellipse is $\lambda_L$ from the $x$-axis,
 counter-clockwise.

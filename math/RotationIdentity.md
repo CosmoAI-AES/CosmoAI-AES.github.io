@@ -28,9 +28,11 @@ R^2 = x^2 + y^2
 ::: {prf:lemma}
 We claim that
 ```{math}
-R^2\cos\lambda = \theta_1x+\theta_2y
+\begin{aligned}
+R^2\cos\lambda &= \theta_1x+\theta_2y
 \\
-R^2\sin\lambda = \theta_2x-\theta_1y
+R^2\sin\lambda &= \theta_2x-\theta_1y
+\end{aligned}
 ```
 :::
 

@@ -14,11 +14,13 @@ will need the following lemmata.
 If $g(\theta_1,\theta_2)$ has the form in [](#SIE_form), then the
 derivatives can be written on the form
 ```{math}
+\begin{aligned}
 \frac{\partial g(\theta_1,\theta_2)}{\partial \theta_1} = 
 \frac{g_1(\theta_1,\theta_2)}{R^2R'}
 \\
 \frac{\partial g(\theta_1,\theta_2)}{\partial \theta_2} =
 \frac{g_2(\theta_1,\theta_2)}{R^2R'}
+\end{aligned}
 ```
 where $g_1$ and $g_2$ have the form of [](#SIE_form).
 :::
@@ -125,7 +127,7 @@ which gives
 ```
 :::
 
-::: {prf:proof} of [](#theorem-sie-higher)
+::: {prf:proof} Proof of [](#theorem-sie-higher)
 The proof is by mathematical induction on $i$ and $j$.
 The base case follows from [](#theorem-sie-second) as discussed
 above.
@@ -142,13 +144,10 @@ We write
     \frac{g(\theta_1,\theta_2)}{(R^2R')^t}
     & = \frac{\frac{\partial}{\partial \theta_1}g(\theta_1,\theta_2)(R^2R')^{t}
              - t(R^2R')^{t-1} \big(\frac{\partial}{\partial \theta_1} R^2R'\big)g(\theta_1,\theta_2)}
-         {(R^2R')^{2t}}
-    \\ & = \frac{\frac{\partial}{\partial \theta_1}g(\theta_1,\theta_2)(R^2R')^{2}
-             - t\big(3R^2R'^2\theta_1 + R^2xyf'^2\theta_2\big)g(\theta_1,\theta_2)}
-         {(R^2R')^{t+2}}
+         {(R^2R')^{2t}}.
 \end{aligned}
 ```
-Using the notation of [](#lemma-derg), we get
+Using the notation of [](#lemma-R2Rp), we get
 ```{math}
 \begin{aligned}
     \frac{\partial}{\partial \theta_1}
