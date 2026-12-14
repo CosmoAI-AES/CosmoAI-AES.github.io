@@ -20,7 +20,7 @@ parts:
 :::{include} ../math/SIE.md
 :::
 
-:::{include} ../math/Differentiating SIE Approach 1.md
+:::{include} ../math/SIE-Deflection.md
 :::
 
 :::{include} ../math/SIE-higher.md

@@ -60,7 +60,7 @@ and
 ```
 :::
 
-See [](#sie-approach-1).
+See [](#sie-deflection).
 
 ## The second order derivative
 

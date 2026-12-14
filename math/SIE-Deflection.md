@@ -3,7 +3,7 @@ title: Proof of the SIE Deflection
 usemathjax: true
 ---
 
-(sie-approach-1)=
+(sie-deflection)=
 # Proof of the SIE Deflection
 
 The following theorem was stated in [](#math-sie).

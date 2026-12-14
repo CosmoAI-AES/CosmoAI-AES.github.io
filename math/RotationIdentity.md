@@ -9,7 +9,7 @@ Calculations on the SIE potential, e.g. the proof of
 [](#theorem-sie-deflection), rotate the co-ordinate system by an
 angle $\lambda$.
 This page records two elementary identities for such rotations, as
-used in [](#sie-approach-1) and [](#proof-sie-higher).
+used in [](#sie-deflection) and [](#proof-sie-higher).
 
 Let
 ```{math}

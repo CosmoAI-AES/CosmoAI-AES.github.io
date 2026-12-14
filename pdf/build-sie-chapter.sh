@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build a standalone PDF of the SIE chapter (math/SIE.md) with its
-# subpages: the proof of the deflection (Differentiating SIE
-# Approach 1.md), the higher-order derivatives (SIE-higher.md), and
+# subpages: the proof of the deflection (SIE-Deflection.md),
+# the higher-order derivatives (SIE-higher.md), and
 # the rotation identities (RotationIdentity.md).
 #
 # The export is defined in the frontmatter of sie-chapter.md, which
