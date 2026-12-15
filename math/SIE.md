@@ -25,8 +25,7 @@ The lens potential of SIE is given as (see [](#sie)):
 \end{split}
 \end{aligned}
 ```
-where $(\theta,\phi)$ are the polar coordinates of the angular
-point $(\theta_1,\theta_2)$,
+where $(\theta,\phi)$ are polar coordinates for a point in screen space,
 whereas $\lambda_L$ is the orientation of the ellipse.
 That is, the rotated $x$-axis is at an angle $\lambda_L$ from the $\theta_1$-axis,
 counter-clockwise.
@@ -114,8 +113,8 @@ which proves the last equality.
 
 Now we can formulate the second derivatives, as follows.
 
-(theorem-sie-second)=
-::: {prf:theorem}
+(lemma-sie-second)=
+::: {prf:lemma}
 The second derivatives of SIE are given as
 ```{math}
 \begin{aligned}
@@ -158,7 +157,7 @@ Differentiating, we have
 \end{aligned}
 ```
 Let's differentiate one term at a time.
-For the $\sinh^{-1}$ term (using [](#der-sinh), we have
+For the $\sinh^{-1}$ term (using [](#der-sinh)), we have
 ```{math}
     \frac{\partial}{\partial \theta_1}
     \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right) =
@@ -180,7 +179,7 @@ Expanding and rearranging, we have
     \frac{\cos\lambda_L\cdot R - x \frac{\theta_1}{R}}{R^2}
 \end{aligned}
 ```
-Similarly, the $\sin^{-1}$ term (using [](#der-sin) gives,
+Similarly, the $\sin^{-1}$ term (using [](#der-sin)) gives,
 ```{math}
 \begin{aligned}
     \frac{\partial}{\partial \theta_1}
@@ -286,7 +285,7 @@ for some function $g(\theta_1,\theta_2)$ of the polynomial form
     g(\theta_1,\theta_2)
     = \sum C\theta_1^k\theta_2^lx^my^nf^pf'^qR^rR'^s
 ```
-with non-negative exponents $k,l,m,n,p,q,r,s$.
+with non-negative integer exponents $k,l,m,n,p,q,r,s$.
 :::
 
 Having this carefully described form of each derivative helps speeding

@@ -129,7 +129,7 @@ which gives
 
 ::: {prf:proof} Proof of [](#theorem-sie-higher)
 The proof is by mathematical induction on $i$ and $j$.
-The base case follows from [](#theorem-sie-second) as discussed
+The base case follows from [](#lemma-sie-second) as discussed
 above.
 
 If $i>0$, we assume that it holds for $i-1$ and differentiate with
