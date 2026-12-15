@@ -39,7 +39,7 @@ $f' =\sqrt{1-f^2}$ as a shorthand.
 For the SIE lens at orientation $\lambda_L$, we have
 ```{math}
 \begin{aligned}
-  \frac{d}{d\theta_1}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
+  \frac{\partial}{\partial \theta_1}\psi^{\mathrm{R}}(\theta_1,\theta_2) =
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   & \bigg(
     \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)
@@ -50,7 +50,7 @@ For the SIE lens at orientation $\lambda_L$, we have
 and
 ```{math}
 \begin{aligned}
-  \frac{d}{d\theta_2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
+  \frac{\partial}{\partial \theta_2}\psi^{\mathrm{R}}(\theta_1,\theta_2) =
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   &\bigg(
     \sin\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)

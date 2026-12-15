@@ -13,7 +13,7 @@ Here we will give a proof.
 For the SIE lens at orientation $\lambda_L$, we have
 ```{math}
 \begin{aligned}
-  \frac{d}{d\theta_1}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
+  \frac{\partial}{\partial \theta_1}\psi^{\mathrm{R}}(\theta_1,\theta_2) =
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   & \bigg(
     \cos\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)
@@ -24,7 +24,7 @@ For the SIE lens at orientation $\lambda_L$, we have
 and
 ```{math}
 \begin{aligned}
-  \frac{d}{d\theta_2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
+  \frac{\partial}{\partial \theta_2}\psi^{\mathrm{R}}(\theta_1,\theta_2) =
   \theta_E\frac{\sqrt{f}}{f'}\cdot
   &\bigg(
     \sin\lambda_L\cdot\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{\theta_1\cos\lambda_L+\theta_2\sin\lambda_L}{R}\right)
@@ -43,13 +43,13 @@ Thus, we start with the following lemma.
 ::: {prf:lemma}
 For the SIE lens at canonical orientation ($\lambda_L=0$), we have
 \begin{equation}
-  \frac{d}{dx}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial}{\partial x}\psi^{\mathrm{R}}(x,y) = 
   \theta_E\frac{\sqrt{f}}{f'}
     \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
 \end{equation}
 and
 \begin{equation}
-  \frac{d}{dy}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial}{\partial y}\psi^{\mathrm{R}}(x,y) = 
   \theta_E\frac{\sqrt{f}}{f'}
     \sin^{-1}\left(f'\cdot\frac{y}{R}\right) 
 \end{equation}
@@ -91,14 +91,14 @@ Firstly, we differentiate the $\sin^{-1}$-term
 $$
 \begin{aligned}
 \begin{split}
-  t_1 = \frac{d}{dx}
+  t_1 = \frac{\partial}{\partial x}
     y\sin^{-1}\left(f'\cdot\frac{y}{R}\right) 
     &= \frac{y}{\sqrt{1 - (f'\frac{y}{R})^2}}(f'y)
-    \frac{d}{dx}\frac{1}{R}
+    \frac{\partial}{\partial x}\frac{1}{R}
     \\\\&
     = \frac{y}{\sqrt{1 - (f'\frac{y}{R})^2}}(f'y)
     \frac{-1}{R^2}
-    \frac{dR}{dx}
+    \frac{\partial R}{\partial x}
     \\\\&
     = \frac{y}{\sqrt{1 - (f'\frac{y}{R})^2}}(f'y)
     \frac{-1}{R^2}
@@ -116,11 +116,11 @@ Secondly, we differentiate the $\sinh^{-1}$-term
 $$
 \begin{aligned}
 \begin{split}
-  \frac{d}{dx}
+  \frac{\partial}{\partial x}
      x\sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
     &= \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
     + \frac{x}{\sqrt{1 + (\frac{f'}{f}\frac{x}{R})^2}}\frac{f'}{f}
-     \cdot \frac{d}{dx}\frac{x}{R}
+     \cdot \frac{\partial}{\partial x}\frac{x}{R}
     \\&
     = \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right) + t_2
 \end{split}
@@ -131,7 +131,7 @@ $$
 \begin{aligned}
 \begin{split}
     t_2 &= \frac{x}{\sqrt{1 + (\frac{f'}{f}\frac{x}{R})^2}}\frac{f'}{f}
-     \cdot \frac{d}{dx}\frac{x}{R}
+     \cdot \frac{\partial}{\partial x}\frac{x}{R}
     \\&
     = \frac{x}{\sqrt{1 + (\frac{f'}{f}\frac{x}{R})^2}}\frac{f'}{f}
      \cdot \left[ \frac{1}{R} - x\frac{1}{R^2}\frac{x}{R} \right] 
@@ -148,7 +148,7 @@ $$
 $$
 The partial derivative of the lens potential is then
 \begin{equation}
-  \frac{d}{dx}\psi^{\mathrm{R}}(x,y) = 
+  \frac{\partial}{\partial x}\psi^{\mathrm{R}}(x,y) = 
   \theta_E\frac{\sqrt{f}}{f'}\cdot\left[ 
     \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x}{R}\right)
     + t_1 + t_2
