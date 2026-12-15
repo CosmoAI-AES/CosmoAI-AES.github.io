@@ -28,7 +28,7 @@ The lens potential of SIE is given as (see [](#sie)):
 where $(\theta,\phi)$ are the polar coordinates of the angular
 point $(\theta_1,\theta_2)$,
 whereas $\lambda_L$ is the orientation of the ellipse.
-That is, the rotated $x$-axis is at an angle $\lambda_L$ from the $x$-axis,
+That is, the rotated $x$-axis is at an angle $\lambda_L$ from the $\theta_1$-axis,
 counter-clockwise.
 Thus $\lambda_L$ is constant across the image.
 In the following, we write
@@ -119,20 +119,20 @@ Now we can formulate the second derivatives, as follows.
 The second derivatives of SIE are given as
 ```{math}
 \begin{aligned}
-    \partial_1^2\psi(\theta_1,\theta_2)
+    \partial_1^2\psi^{\mathrm{R}}(\theta_1,\theta_2)
     & = \theta_E\sqrt{f}\cdot\frac{\theta_2^2}{R^2R'}
     \\
-    \partial_1\partial_2\psi(\theta_1,\theta_2)
+    \partial_1\partial_2\psi^{\mathrm{R}}(\theta_1,\theta_2)
     & = \theta_E\sqrt{f}\cdot\frac{-\theta_1\theta_2}{R^2R'}
     \\
-    \partial^2_2\psi(\theta_1,\theta_2)
+    \partial^2_2\psi^{\mathrm{R}}(\theta_1,\theta_2)
     &= \theta_E\sqrt{f}\cdot\frac{\theta_1^2}{R^2R'}
 \end{aligned}
 ```
 :::
 
 ::: {prf:proof}
-We start by finding $\partial_1^2\psi(\theta_1,\theta_2)$.
+We start by finding $\partial_1^2\psi^{\mathrm{R}}(\theta_1,\theta_2)$.
 Rewriting the first derivative using the rotated co-ordinates $(x,y)$, we have
 ```{math}
 \begin{aligned}
@@ -229,7 +229,7 @@ Rearranging, we get
 \end{aligned}
 ```
 According to [](#lem-rprime), the square roots in the denominators
-are all equal to $R'$.  Furthermore, $\cos^2\lambda+\sin^2\lambda=1$, hence
+are all equal to $R'$.  Furthermore, $\cos^2\lambda_L+\sin^2\lambda_L=1$, hence
 ```{math}
 \begin{aligned}
   \frac{\partial^2}{\partial \theta_1^2}\psi^{\mathrm{R}}(\theta_1,\theta_2) = 
