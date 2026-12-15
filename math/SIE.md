@@ -275,18 +275,18 @@ The following generalisation of this observation is proved under
 
 (theorem-sie-higher)=
 ::: {prf:theorem}
-For all $m,n\ge0$ and $m+n>1$, we have
+For all $i,j\ge0$ and $i+j>1$, we have
 ```{math}
-  \frac{\partial^{m+n}}{\partial \theta_1^m\partial \theta_2^n}\psi^{\mathrm{R}}(\theta_1,\theta_2) 
-  = \theta_E\sqrt{f}\cdot\frac{g(\theta_1,\theta_2)}{(R^2R')^{2(m+n)-3}}
+  \frac{\partial^{i+j}}{\partial \theta_1^i\partial \theta_2^j}\psi^{\mathrm{R}}(\theta_1,\theta_2) 
+  = \theta_E\sqrt{f}\cdot\frac{g(\theta_1,\theta_2)}{(R^2R')^{2(i+j)-3}}
 ```
 for some function $g(\theta_1,\theta_2)$ of the polynomial form
 ```{math}
 :label: SIE_form
     g(\theta_1,\theta_2)
-    = \sum C\theta_1^i\theta_2^jx^ky^lf^mf'^nR^pR'^q
+    = \sum C\theta_1^k\theta_2^lx^my^nf^pf'^qR^rR'^s
 ```
-with non-negative exponents $i,j,k,l,m,n,p,q$.
+with non-negative exponents $k,l,m,n,p,q,r,s$.
 :::
 
 Having this carefully described form of each derivative helps speeding

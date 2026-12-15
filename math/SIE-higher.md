@@ -29,7 +29,7 @@ where $g_1$ and $g_2$ have the form of [](#SIE_form).
 We differentiate term by term, so it suffices to show that
 each term gives a derivative on the right form.
 Each term is differentiated using the product rule.
-Differentiating the factors $\theta_1^i$, $\theta_2^j$, $x^k$, and $y^l$ clearly
+Differentiating the factors $\theta_1^k$, $\theta_2^l$, $x^m$, and $y^n$ clearly
 gives terms of the form in [](#SIE_form), which can be multiplied
 by $R^2R'$ to give the required form for the lemma.
 
@@ -37,14 +37,14 @@ The tricky part is the square root expressions of $R$ and $R'$,
 where the chain rule gives a non-polynomial factor.
 For instance,
 ```{math}
-\frac{\partial R^p}{\partial \theta_1} =
-   pR^{p-1} \frac{\partial R}{\partial \theta_1} =
-   pR^{p-1} \frac{\theta_1}{R}.
+\frac{\partial R^r}{\partial \theta_1} =
+   rR^{r-1} \frac{\partial R}{\partial \theta_1} =
+   rR^{r-1} \frac{\theta_1}{R}.
 ```
 However, multiplying the numerator and denominator by $RR'$ we can write
 ```{math}
-\frac{\partial R^p}{\partial \theta_1} =
-   \frac{p\theta_1R^pR'}{R^2R'},
+\frac{\partial R^r}{\partial \theta_1} =
+   \frac{r\theta_1R^rR'}{R^2R'},
 ```
 as required.
 The same can be done for $R'$ and for differentiation with
@@ -128,17 +128,17 @@ which gives
 :::
 
 ::: {prf:proof} Proof of [](#theorem-sie-higher)
-The proof is by mathematical induction on $m$ and $n$.
+The proof is by mathematical induction on $i$ and $j$.
 The base case follows from [](#theorem-sie-second) as discussed
 above.
 
-If $m>0$, we assume that it holds for $m-1$ and differentiate with
+If $i>0$, we assume that it holds for $i-1$ and differentiate with
 respect to $\theta_1$.
-If $m=0$, we assume that it holds for $n-1$ and differentiate with
+If $i=0$, we assume that it holds for $j-1$ and differentiate with
 respect to $\theta_2$.
 
-For the derivative being differentiated, write $t=2(m+n)-3$,
-where $m+n\ge2$ is its total derivative order.
+For the derivative being differentiated, write $t=2(i+j)-3$,
+where $i+j\ge2$ is its total derivative order.
 We write
 ```{math}
 \begin{aligned}
