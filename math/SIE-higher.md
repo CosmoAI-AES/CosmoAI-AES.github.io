@@ -29,8 +29,8 @@ where $g_1$ and $g_2$ have the form of [](#SIE_form).
 We differentiate term by term, so it suffices to show that
 each term gives a derivative on the right form.
 Each term is differentiated using the product rule.
-Differentiating the factors $\theta_1^i$, $x^k$, and $y^l$ clearly
-give monomials of form of [](#SIE_form), which can be multiplied
+Differentiating the factors $\theta_1^i$, $\theta_2^j$, $x^k$, and $y^l$ clearly
+gives terms of the form in [](#SIE_form), which can be multiplied
 by $R^2R'$ to give the required form for the lemma.
 
 The tricky part is the square root expressions of $R$ and $R'$,
