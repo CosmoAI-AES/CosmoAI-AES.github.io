@@ -2,6 +2,15 @@
 title: Legacy Notes for the SIE Lens
 ---
 
+::: {warning}
+This page is a legacy note and uses deprecated notation.
+The global frame is written $(x,y)$ and the lens frame $(x',y')$,
+with $\theta$ for the lens orientation and $C_0$ for the
+normalisation constant; in the current notation these are
+$(\theta_1,\theta_2)$, $(x,y)$, $\lambda_L$, and $\theta_E$
+respectively (see [](#math-sie)).
+:::
+
 ## In Polar Co-ordinates
 
 $$
