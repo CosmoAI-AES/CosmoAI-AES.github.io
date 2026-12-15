@@ -38,11 +38,11 @@ $$
 $$
 The first order derivatives (see [SIE](./SIE)) are given as
 \begin{equation}
-  \frac{d}{dx'}\psi^{\mathrm{R}}(x',y') = 
+  \frac{\partial}{\partial x'}\psi^{\mathrm{R}}(x',y') =
   C_0\frac{\sqrt{f}}{f'}
     \sinh^{-1}\left(\frac{f'}{f}\cdot\frac{x'}{R}\right)
     \\
-  \frac{d}{dy'}\psi^{\mathrm{R}}(x',y') = 
+  \frac{\partial}{\partial y'}\psi^{\mathrm{R}}(x',y') =
   C_0\frac{\sqrt{f}}{f'}
     \sin^{-1}\left(f'\cdot\frac{y'}{R}\right) 
 \end{equation}
