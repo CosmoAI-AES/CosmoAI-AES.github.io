@@ -3,7 +3,7 @@
 name: Jupyter Book (via myst) GitHub Pages Deploy
 on:
   push:
-    branches: []
+    branches: [master]
 env:
   # `BASE_URL` determines, relative to the root of the domain.
   # E.g., if your site lives at `https://mydomain.org/myproject`, set `BASE_URL=/myproject`.
@@ -21,6 +21,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    # Only run on github.com; skip if this repo is hosted on another server
+    # (e.g. git.ntnu.no) that also picks up this workflow file.
+    if: ${{ github.server_url == 'https://github.com' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
