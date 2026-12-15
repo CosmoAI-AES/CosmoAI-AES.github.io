@@ -132,9 +132,6 @@ project:
       children:
       - file: docs/devel/Release.md
       - file: docs/devel/Workflows.md
-    - title: Background
-      children:
-      - file: background/softwarereview.md
     - title: Notes
       children:
       - title: Work in progress
