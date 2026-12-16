@@ -59,7 +59,7 @@ where notation is as for the point-mass case.
 The partial derivatives are readily calculated as
 
 $$
-  \frac{\partial\psi^R}{\partial \theta_i} = \theta_E\cdot\frac{\theta_i}{\sqrt{\theta_1^2+\theta_1^2}}=\theta_E\frac{\theta_i}{\theta}\quad\text{for}\quad i=1,2.
+  \frac{\partial\psi^R}{\partial \theta_i} = \theta_E\cdot\frac{\theta_i}{\sqrt{\theta_1^2+\theta_2^2}}=\theta_E\frac{\theta_i}{\theta}\quad\text{for}\quad i=1,2.
 $$
 Thus the reduced deflection angle (see {eq}`eq-deflection`) is in the SIS case given as
 $$\boldsymbol{\alpha}=\nabla_\theta\psi^R
@@ -96,7 +96,7 @@ $$
 where $(\theta,\phi)$ are (normalized) polar coordinates in the lens plane, 
 i.e.
 \begin{equation}
-    \boldsymbol{\theta}=\theta_E\mathbf{x}=\theta(\sin\phi,\cos\phi).
+    \boldsymbol{\theta}=\theta_E\mathbf{x}=\theta\cdot(\cos\phi,\sin\phi).
 \end{equation}
 
 The deflection may now be calculated using that
