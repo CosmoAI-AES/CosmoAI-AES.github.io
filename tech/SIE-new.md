@@ -5,6 +5,16 @@ title: Implementation of SIE (fast differentiation)
 (tech-sie-new)=
 # Implementation of SIE (fast differentiation)
 
+::: {warning} AI caveat
+This page was drafted by an AI agent as part of a code review.
+It is based on reading the source code (`CosmoSim.Roulettes`,
+files `sie2026.py` and `fastsie.py`) and the mathematical
+documentation, and the description of the recursion has been
+checked against the lemmata cited above.
+It has *not* been proofread by a human, and should be reviewed
+before it is relied upon.
+:::
+
 Theorem [](#theorem-sie-higher) states that every derivative of the
 SIE potential, of total order $d>1$, can be written as
 ```{math}
