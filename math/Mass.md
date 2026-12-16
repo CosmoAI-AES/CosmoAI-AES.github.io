@@ -11,7 +11,7 @@ This is the dimensionless,
 projected surface-mass density, which is related to $\psi$ through the Poisson equation. In our 
 coordinates this gives
 \begin{equation}
-  \boxed{\kappa(\boldsymbol{\theta})= \frac12\nabla_\theta\psi^R}
+  \boxed{\kappa(\boldsymbol{\theta})= \frac12\nabla_\theta^2\psi^R}
 \end{equation}
 
 Writing it out more explicitely, we find 
