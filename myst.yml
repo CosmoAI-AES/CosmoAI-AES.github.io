@@ -144,6 +144,7 @@ project:
         - file: tech/Roulette Amplitudes in SIE.md
         - file: legacy/SIE-notes.md
         - file: legacy/SIE-v3.3.md
+        - file: legacy/Roulette-Implementation-v3.0.md
         - file: math/Differentiation of SIE.md
     - file: about.md
     
