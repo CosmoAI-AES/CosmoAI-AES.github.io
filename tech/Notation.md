@@ -27,6 +27,8 @@ We will try to define the mapping between the two systems of notation.
     + the value is retrieved as `SimulatorModel::getEta()`.
 + `einsteinration` refers to the Einstein radius $\theta_E$.
     + `theta` refers to the rotation of an elliptic source.
+      Positive values rotate the source counter-clockwise;
+      see [](/tech/simlib/Source).
 + The actual position $\theta$ is denoted `nu` 
     + using angular co-ordinates, we identify $\nu$ and $\xi$ with $\theta$,
       and variables and functions are not consistently named.

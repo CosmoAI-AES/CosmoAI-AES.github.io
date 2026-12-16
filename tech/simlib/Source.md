@@ -22,3 +22,12 @@ in addition to the integer size.
 + `ImageSource` takes an image file which is used as the source image, in addition
   to the size parameter $\sigma$.
 + Source [Constellation](Constellation)
+
+The rotation $\theta$ is given in degrees and is applied to the
+source image about its centre before lensing; positive values
+rotate the source **counter-clockwise** in the standard image
+convention (axis 1 pointing right, axis 2 pointing up).  This is
+implemented in `EllipsoidSource::drawParallel()` and
+`TriangleSource::drawParallel()` using OpenCV's
+`cv::getRotationMatrix2D()`, and has been verified empirically
+from the `--actual` source images.
