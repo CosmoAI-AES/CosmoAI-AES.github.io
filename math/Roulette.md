@@ -88,7 +88,7 @@ $$
        \left(\alpha_s^m \boldsymbol{A}_{s} + \beta_s^m \boldsymbol{B}_{s} \right) 
        \begin{bmatrix} C^+ \\\\ C^- \end{bmatrix}
    \\
-   C^\pm &= \pm \frac{s}{m+1},
+   C^\pm &= 1 \pm \frac{s}{m+1},
    \\
    c_{m+s} &= 
       \frac{1 - (-1)^{m+s}}{4} =
