@@ -99,6 +99,7 @@ project:
       - file: tech/Raytrace.md
       - file: tech/Roulette.md
       - file: tech/Implementation of SIE.md
+      - file: tech/SIE-new.md
       - file: tech/CriticalCurve.md
     - title: Demos
       file: demo/index.md
@@ -140,6 +141,7 @@ project:
       - title: Legacy Notes
         children:
         - file: math/Legacy Notes on SIE.md
+        - file: tech/Roulette Amplitudes in SIE.md
         - file: legacy/SIE-notes.md
         - file: legacy/SIE-v3.3.md
         - file: math/Differentiation of SIE.md
