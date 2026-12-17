@@ -1,4 +1,4 @@
-CosmoSim>=3.3
+CosmoSim>=3.4
 numpy 
 matplotlib
 opencv-python

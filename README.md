@@ -4,8 +4,21 @@ This repo is an internal version of the wiki.
 The repo is hosted on git.ntnu.no.
 The original version is hosted publicly at github.
 
+## Runtime environment
 
-# Subtrees
+The wiki runs against a **published** version of CosmoSim — usually
+the latest — never a local build.  Its runtime environment is the
+virtualenv `.venv`, created from `requirements.txt`:
+
+```sh
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+It is separate from, and shares nothing with, the build and testing
+environments of the CosmoSim repository (see `CosmoSim/Setup/README.md`).
+
+## Subtrees
 
 ```
 git remote add testrepo git@github.com:CosmoAI-AES/cosmosim-test
