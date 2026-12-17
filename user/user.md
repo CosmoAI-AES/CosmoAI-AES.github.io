@@ -1,3 +1,4 @@
+(chapter-user)=
 # User Documentation
 
 The easiest tool to get started with is the [](GUI.md).

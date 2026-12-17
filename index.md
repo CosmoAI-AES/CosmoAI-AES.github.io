@@ -54,8 +54,9 @@ a superficial understanding of the [](math/math.md).
 
 ## Documentation
 
-+ [](math/math.md)
-+ [](/user/user.md)
++ [](#chapter-math)
++ [](#chapter-user)
++ [doxygen documentastion](https://cosmoai-aes.github.io/CosmoSim/) of the API
 
 ## Publications
 

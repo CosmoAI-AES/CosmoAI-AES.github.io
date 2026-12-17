@@ -1,3 +1,4 @@
+(chapter-math)=
 # Mathematical model
 
 ::: {figure} ./observer.png
