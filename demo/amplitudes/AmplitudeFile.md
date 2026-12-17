@@ -27,6 +27,15 @@ and many of the files referenced herein are flawed.  The demo is retained
 to show how the debugging can be done, but has not been updated to show
 the final results in current versions of CosmoSim.
 
+The flawed amplitude files have been renamed with a `-v3.0-buggy` suffix,
+both to make their provenance explicit and to avoid confusion with the
+correct `pm50.txt` shipped with the CosmoSim package.  They were
+generated with the pre-v3.1.0 point-mass potential
+$\psi = g^2\ln(x^2+y^2)$, which is twice the correct
+$\psi = g^2\ln\sqrt{x^2+y^2}$, so every non-zero point-mass amplitude is
+doubled.  The bug was fixed in CosmoSim v3.1.0; the correct amplitudes
+file from v3.2 is retained as [pm50v3.2.txt](./pm50v3.2.txt).
+
 See [](/tech/Roulette%20Implementation.md) for more information about the
 calculation.
 
@@ -172,10 +181,10 @@ This is disconcerting.  The roulette simulation gives an image much too faint.
 
 ## Rational numbers
 
-+ [pm20.txt](./pm20.txt) is calculated using `CosmoSim.Roulettes` v3.0.5
++ [pm20-v3.0-buggy.txt](./pm20-v3.0-buggy.txt) is calculated using `CosmoSim.Roulettes` v3.0.5
 
 ```{code-cell} ipython3
-pmparam["lens"]["amplitudefile"] = "pm20.txt"
+pmparam["lens"]["amplitudefile"] = "pm20-v3.0-buggy.txt"
 
 pmsim02 = SimImage( pmparam, verbose=0 )
 pm02 = pmsim02.getImage()
@@ -191,10 +200,10 @@ print( sum( (pm01-pm02).astype(np.double).flatten()**2 ) )
 
 ## SIE style calculation
 
-+ [pm10sie.txt](./pm10sie.txt) is calculated using the same logic as the amplitudes for the SIE lens.
++ [pm10sie-v3.0-buggy.txt](./pm10sie-v3.0-buggy.txt) is calculated using the same logic as the amplitudes for the SIE lens.
 
 ```{code-cell} ipython3
-pmparam["lens"]["amplitudefile"] = "pm10sie.txt"
+pmparam["lens"]["amplitudefile"] = "pm10sie-v3.0-buggy.txt"
 
 pmsim03 = SimImage( pmparam, verbose=0 )
 pm03 = pmsim03.getImage()
@@ -214,7 +223,7 @@ Using the `--circular` argument to `CosmoSim.Roulettes.sie`, we get the followin
 amplitudes formulæ.
 
 ```{code-cell} ipython3
-pmparam["lens"]["amplitudefile"] = "pm09sie2.txt"
+pmparam["lens"]["amplitudefile"] = "pm09sie2-v3.0-buggy.txt"
 
 pmsim04 = SimImage( pmparam, verbose=0 )
 pm04 = pmsim04.getImage()

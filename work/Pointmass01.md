@@ -49,7 +49,7 @@ cfg = { 'simulator' : {
              "cropsize" : 256 }
       , 'lens': { 
             'mode' : "PM",
-            "amplitudefile" : "pm50.txt",
+            "amplitudefile" : "pm50-v3.0-buggy.txt",
             'einsteinR': 46 }
       , 'source': {
             'mode': 'SersicSphere',
@@ -116,7 +116,7 @@ print(np.array(xi))
 ```
 
 ```{code-cell} ipython3
-df03 = sim.getRoulette(fn="pm09sie2.txt")
+df03 = sim.getRoulette(fn="pm09sie2-v3.0-buggy.txt")
 df03 = df03.drop("source")
 display(df03)
 ```
