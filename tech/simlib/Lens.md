@@ -54,3 +54,33 @@ Note that `SampledPsiFunctionLens` relies on the constituent lens to
 calculate `caustic()` and `criticalXi()`.  This should probably be changed
 to use generic sampled calculatation of the caustics and critical curves.
 (**TODO**)
+
+## Critical Curves and Caustics
+
+::: {warning} AI caveat
+This section was drafted by an AI agent as part of a code review,
+based on reading the source code (`Lens.cpp`, `SIE.cpp`, `SIS.cpp`,
+`PointMass.cpp`, `SampledPsiFunctionLens.cpp`), and has *not* been
+proofread by a human.
+:::
+
+`criticalXi(φ)` returns the radius of the critical curve at the global
+polar angle `φ`, and `caustic(φ)` the corresponding caustic point; both
+are used for overlay drawing in the GUI/simulator
+(`SimulatorModel::drawCritical()`/`drawCaustics()`).
+
++ `SIE` overrides both with closed forms (see
+  [](#critical-sie)); the caustic is the parametric image of the
+  critical curve under the lens mapping.
++ `SIS` overrides both: the critical curve is the circle of radius
+  $\xi_0$ and the caustic degenerates to the origin, so `caustic()`
+  returns (0,0).
++ `PointMass` overrides `criticalXi()` (Einstein radius) but not
+  `caustic()`, which therefore raises `NotImplemented` even though the
+  caustic is likewise degenerate at the origin.
++ The generic `Lens::criticalXi()` fallback iterates
+  $\|\boldsymbol\alpha(\boldsymbol\theta)\| = \|\boldsymbol\theta\|$,
+  which coincides with $\det\mathcal{A}=0$ only for circular lenses.
+  It is the implementation used for `ClusterLens` (which does not
+  override it), so cluster critical curves drawn in the GUI are
+  approximate; no cluster caustic is available.

@@ -141,4 +141,42 @@ Thus the critical curve is the solution of the equation $\det\mathcal{A}=0$, or
 
 + Example: [](#critical-sie)
 
-**TODO** Define **caustic**
+### Caustics
+
+::: {warning} AI caveat
+This subsection was drafted by an AI agent as part of a code review.
+It is based on the source code (`Lens.cpp`, `SIS.cpp`, `PointMass.cpp`)
+and the mathematical documentation, and has *not* been proofread by a
+human.
+:::
+
+The **caustic** is the image of the critical curve under the lens
+mapping, i.e. the set of source positions obtained by applying the
+raytrace equation on the critical curve:
+\begin{equation}
+  \boldsymbol{\beta}
+  = \boldsymbol{\theta} - \nabla\psi(\boldsymbol{\theta})
+  \quad\textrm{for all}\quad
+  \boldsymbol{\theta} \textrm{ with } \det\mathcal{A}(\boldsymbol{\theta})=0 .
+\end{equation}
+Equivalently, the caustic is the set of source positions where the
+number of images changes: as a source crosses the caustic, a pair of
+images is created or annihilated.  The formal magnification of a point
+source on the caustic therefore diverges, and the highly magnified
+images (arcs) form where the source lies close to a caustic.
+
+For spherically symmetric lenses (Point Mass and SIS), the critical
+curve is a circle and the caustic degenerates to the single point
+$\boldsymbol{\beta}=0$: image pairs appear or merge only as the source
+passes through the origin.
+For the SIE, the caustic is a four-cusped, diamond-shaped curve; a
+closed parametric form is given in [](#critical-sie).
+
+::: {note} Implementation
+The `caustic()` method is implemented for `SIE` (closed form, see
+[](#critical-sie)) and for `SIS`, where it returns the origin because
+the caustic is degenerate.  `SampledPsiFunctionLens` delegates to the
+wrapped analytic lens.  The generic `Lens::caustic()` raises
+`NotImplemented`, so the Point Mass — whose caustic is likewise the
+origin — currently throws instead of returning $(0,0)$.
+:::
