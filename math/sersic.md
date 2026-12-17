@@ -85,6 +85,27 @@ inline double sersic( double n_sersic, double luminosity,
 
 ## Comments and discussion
 
+::: {note} The $b_1$ coefficient (AI remark)
+The hard-coded slope $b_1 = 1.992$ is taken from
+@hjemli2026msc, where the Sérsic profile was first implemented in
+CosmoSim.  In the standard literature the approximation reads
+$b_n \approx 1.9992n - 0.3271$ [@10.1071/as05001], a formula attributed
+to Capaccioli (1989) and also quoted by @ciotti1999analytical, who give
+the underlying asymptotic expansion $b_n \sim 2n - \frac13 + \frac{4}{405n}$
+(accurate to about $10^{-4}$ for $n > 0.36$).
+The value $1.992$ therefore looks like a typo for $1.9992$.
+
+The discrepancy is small and only shifts the *half-light* interpretation
+of $r_{\textrm{eff}}$: for $n=4$ the exact constant is $b_4 = 7.66925$,
+whereas the implemented $b_n = 7.6409$ makes the isophote
+$r = r_{\textrm{eff}}$ enclose a fraction $0.496$ of the total light
+instead of $0.500$ (the standard approximation gives $0.5001$).
+The total-flux normalisation is exact for *any* value of $b_n$, because
+the same $b_n$ is used in $I_{\mathrm{eff}}$ (see below).
+The constant is retained in the implementation so that output remains
+consistent with datasets already generated with it.
+:::
+
 ::: {warning} TODO
 This needs a review
 :::
