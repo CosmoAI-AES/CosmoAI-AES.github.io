@@ -19,10 +19,15 @@ complex differential operator applied to the potential.
 The formula is *not* specific to the SIE lens;  it is derived from
 [](#def-roulette-original) alone and is valid for any lens
 potential $\psi^{\mathrm{R}}$.
-It was first explored in the 2026 `sie-calculations` draft, which
-assembles the required coefficient tables combinatorially, and it
-is implemented in the amplitude generator
-`CosmoSim.Roulettes.fastsie` ([](#tech-sie-new)).
+Both the complexified amplitude ([](#lemma-complex-amp)) and the
+closed formula ([](#thm-roulette-closed)) were first published by
+@10.1007/s10714-020-02677-z, Eqs. (15)-(17) and (20)-(21), in
+physical lens-plane co-ordinates;  the proofs below rederive them
+directly from [](#def-roulette-original) in angular co-ordinates.
+The 2026 `sie-calculations` draft explored the same formulæ
+independently and assembles the required coefficient tables
+combinatorially, and this is the form implemented in the amplitude
+generator `CosmoSim.Roulettes.fastsie` ([](#tech-sie-new)).
 
 Throughout we use angular co-ordinates $\theta_i$ in the lens plane
 and write
@@ -59,6 +64,11 @@ For $s=0$, $A_0^m$ is real, and
 $$
 \alpha_0^m = -\tfrac12 A_0^m, \qquad \beta_0^m = 0 .
 $$
+
+This is Eq. (15)-(17) of @10.1007/s10714-020-02677-z in our
+notation;  they combine both cases into the single expression
+$\alpha_s^m+\mathrm{i}\beta_s^m = -2^{-\delta_{0s}}A_s^m$ and keep
+a factor $\chi^{m+1}$ from the physical lens-plane co-ordinates.
 :::
 
 ::: {prf:proof}
@@ -102,6 +112,16 @@ $a_0=(m+1-s)/2$.  Then
 ```
 If $m+1-s$ is odd, then $\alpha_s^m=\beta_s^m=0$.
 :::
+
+Taking real and imaginary parts of Eq. (20)-(21) of
+@10.1007/s10714-020-02677-z, with their
+$\partial_c=\partial_X+\mathrm{i}\partial_Y=D_+$, their
+$\Box=\partial_c\partial_c^{*}=\Delta$, and their coefficient
+$\Gamma_s^m$ vanishing unless $m+s$ is odd, gives
+[](#eq-closed-form).
+The proof below derives it directly from [](#def-roulette-original),
+whereas @10.1007/s10714-020-02677-z obtain it from the recursion
+relations ([](#roulette-recursive)).
 
 ::: {prf:proof}
 Substituting $\sin\phi=(u-u^{-1})/(2\mathrm{i})$,
@@ -177,7 +197,9 @@ $\alpha_s^m=\beta_s^m=0$.
 $m+s$ even is equivalent to $m+1-s$ odd, so the theorem applies.
 This is the observation made at the end of [](#roulette-recursive):
 the amplitudes of even sum $s+m$ cannot be found by the recursions
-because their contribution is zero.
+because their contribution is zero, in accordance with
+@10.1007/s10714-020-02677-z, whose coefficient $\Gamma_s^m$
+(Eq. (21)) vanishes unless $m+s$ is odd.
 :::
 
 (cor-closed-zero)=
@@ -211,7 +233,9 @@ Then
 $$
 \alpha_s^m = -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
    \sum_{i+j=m+1}\operatorname{Re}(c_{ij})\,\psi^{(i,j)},
-\qquad
+$$
+and
+$$
 \beta_s^m = -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
    \sum_{i+j=m+1}\operatorname{Im}(c_{ij})\,\psi^{(i,j)} .
 $$
