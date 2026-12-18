@@ -9,9 +9,10 @@ usemathjax: true
 The roulette formalism describes the lens potential locally in a point,
 by a process similar to Taylor expansion.
 The description is given by a number of *roulette amplitudes* $\alpha^m_s$ and $\beta^m_s$,
-which can be calculated in (at least) two different ways:
+which can be calculated in (at least) three different ways:
 + [](#roulette-recursive)
 + [](#roulette-original)
++ [](#roulette-closed-form)
 
 Given the roulette amplitudes, it is also possible to simulate the distorted image
 in a neighbourhood of the reference point.

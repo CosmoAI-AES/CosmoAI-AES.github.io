@@ -46,6 +46,7 @@ project:
           children:
           - file: math/RouletteOriginal.md
           - file: math/RouletteRecursive.md
+          - file: math/RouletteClosedForm.md
           - file: math/ReferencePoint.md
         - file: math/sersic.md
         - file: math/CosmologicalDistances.md

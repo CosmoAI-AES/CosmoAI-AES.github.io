@@ -106,9 +106,15 @@ decreases.
 and adds the first-order derivatives from
 [](#theorem-sie-deflection) as special cases.
 Given this dictionary of derivatives, the amplitudes
-$\alpha_s^m$ and $\beta_s^m$ are calculated by `thirdworker()`
-using [](#def-roulette-original), exactly as in the older
-implementation (see [](#sie-roulette-old)).
+$\alpha_s^m$ and $\beta^m_s$ are calculated by `thirdworker()`
+using the closed form of [](#roulette-closed-form) ([](#cor-closed-poly)):
+the coefficient table of $(x+\mathrm{i}y)^s(x^2+y^2)^{a_0}$ is
+expanded by polynomial arithmetic, and the amplitude is the
+corresponding weighted sum of the derivatives
+$\psi^{(i,j)}$.
+This replaces the trigonometric integrals of the older
+implementation (see [](#sie-roulette-old)), and reduces the
+amplitude stage from hours to seconds.
 
 The resulting formulae are written to text files with one line per
 amplitude, on the format `m:s:alpha:beta` in SymEngine syntax,
