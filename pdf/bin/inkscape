@@ -1,0 +1,25 @@
+#!/bin/sh
+# mystmd converts SVG figures to PDF by calling inkscape, and it may
+# run several instances in parallel.  Concurrent inkscape startups
+# crash intermittently with Gio::DBus::Error (two out of three fail
+# in a typical chapter build).  This wrapper serialises the
+# invocations with flock, so that the chapter PDFs build
+# deterministically.  The build scripts put this directory first on
+# PATH.
+
+# Find the real inkscape, ignoring this shim's own directory.
+SELFDIR=$(cd "$(dirname "$0")" && pwd)
+REAL=""
+OLDIFS=$IFS
+IFS=:
+for d in $PATH; do
+  test "$d" = "$SELFDIR" && continue
+  test -x "$d/inkscape" && { REAL="$d/inkscape"; break; }
+done
+IFS=$OLDIFS
+test -n "$REAL" || exit 127
+
+LOCK="${TMPDIR:-/tmp}/cosmowiki-inkscape.flock"
+exec 9>>"$LOCK"
+flock 9
+exec "$REAL" "$@"

@@ -18,11 +18,11 @@ $$
   \left(\mathcal{C}_s^{m(k)}\partial_1+\mathcal{C}_s^{m(k+1)}\partial_2\right)
 \partial_1^{m-k}\partial_2^k\psi^\textrm{R}
 \\
-   \mathcal{C}_s^{m(k)} &=\frac{1}{\pi}\int_{-\pi}^{\pi}{\rm d}\phi\sin^k\phi\cos^{m-k+1}\phi\cos s\phi
+   \mathcal{C}_s^{m(k)} &=\frac{1}{\pi}\int_{-\pi}^{\pi}{\mathrm{d}}\phi\sin^k\phi\cos^{m-k+1}\phi\cos s\phi
 \\
    \beta_s^m &=-\sum_{k=0}^m\binom{m}{k}\left({\mathcal{S}}_s^{m(k)}\partial_1+{\mathcal{S}}_s^{m(k+1)}\partial_2\right)\partial_1^{m-k}\partial_2^k\psi^\textrm{R}
 \\
-   \mathcal{S}_s^{m(k)} &=\frac{1}{\pi}\int_{-\pi}^{\pi}{\rm d}\phi\sin^k\phi\cos^{m-k+1}\phi\sin s\phi.
+   \mathcal{S}_s^{m(k)} &=\frac{1}{\pi}\int_{-\pi}^{\pi}{\mathrm{d}}\phi\sin^k\phi\cos^{m-k+1}\phi\sin s\phi.
 \end{aligned}
 $$
 where $\theta_i$ are angular co-coordinates in the lens plane (cf. [](#fig-local-cartesian)),
