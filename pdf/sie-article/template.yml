@@ -10,6 +10,7 @@ tags:
   - paper
 files:
   - template.tex
+  - subfigures.sty
 doc:
   - id: title
     required: true

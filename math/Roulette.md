@@ -55,18 +55,16 @@ While Clarkson used $(r,\phi)$ we will use $(\tilde{\theta},\phi)$, since we use
 The source image is described in Cartesian co-ordinates $(\tilde{\beta}_1,\tilde{\beta}_2)^\textrm{T}$ centered
 at $\boldsymbol{\beta}$ in the source plane ([](#fig-local-cartesian)).
 
-:::{figure} Model_LocalPolar.svg
-:name: fig-local-polar
-The lens plane viewed face-on, in local polar co-ordinates
-centred on the reference point.
-:::
+:::{figure} 
+:class: multifig
 
-:::{figure} Model_LocalCartesian.svg
-:name: fig-local-cartesian
-The source plane viewed face-on, in Cartesian co-ordinates
-centred at the source position $\boldsymbol{\beta}$.
-:::
+(fig-local-polar)=
+![Lens plane](Model_LocalPolar.svg)
 
+(fig-local-cartesian)=
+![Source plane](Model_LocalCartesian.svg)
+
+The lens and source planes viewed face-on.
 The dashed vectors give the position of the light centre $\boldsymbol{\beta}$
 of the source (undistorted) and the corresponding distorted point 
 $\boldsymbol{\theta}$ in the lens plane, relative to the lens.
@@ -75,6 +73,7 @@ This is the reference point for the roulette formalism.
 The roulette formalism uses a local polar co-ordinate system in the lens plane,
 and a Cartesian system in the source plane, both with origin in the reference
 point.
+:::
 
 Thus the light observed at a position (pixel) $(\tilde{\theta},\phi)$ is drawn from
 a different position (pixel) $(\tilde{\beta}_1,\tilde{\beta}_2)=\mathcal{D}(\tilde{\theta},\phi)$ in the source image.

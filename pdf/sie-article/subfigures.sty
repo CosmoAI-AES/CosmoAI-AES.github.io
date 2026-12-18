@@ -1,0 +1,30 @@
+% Subfigure support for the CosmoSim wiki chapter exports.
+%
+% mystmd renders MyST subfigures (images placed in the body of a
+% figure directive) as nested `figure' environments.  Nested floats
+% are invalid LaTeX, so a `figure' opened inside another `figure'
+% is redefined here as a `subfigure' block of the subcaption
+% package.  Inside the block, \caption is a \subcaption, and \label
+% gives the usual sub-references (e.g. 2a).  The depth counter is
+% global, because each environment forms a group.  The width suits
+% grouped figures of two images, as used in this wiki.
+\RequirePackage{subcaption}
+
+\newcount\mystfigdepth
+\let\mystouterfigure\figure
+\let\endmystouterfigure\endfigure
+\renewenvironment{figure}[1][]{%
+  \ifnum\mystfigdepth>0
+    \begin{subfigure}[b]{0.48\linewidth}%
+  \else
+    \mystouterfigure[#1]%
+  \fi
+  \global\advance\mystfigdepth 1
+}{%
+  \global\advance\mystfigdepth -1
+  \ifnum\mystfigdepth>0
+    \end{subfigure}%
+  \else
+    \endmystouterfigure
+  \fi
+}
