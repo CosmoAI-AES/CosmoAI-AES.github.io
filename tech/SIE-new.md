@@ -109,9 +109,13 @@ Given this dictionary of derivatives, the amplitudes
 $\alpha_s^m$ and $\beta^m_s$ are calculated by `thirdworker()`
 using the closed form of [](#roulette-closed-form) ([](#cor-closed-poly)):
 the coefficient table of $(x+\mathrm{i}y)^s(x^2+y^2)^{a_0}$ is
-expanded by polynomial arithmetic, and the amplitude is the
-corresponding weighted sum of the derivatives
+expanded by polynomial arithmetic once per $(m,s)$, and the
+amplitude is the corresponding weighted sum of the derivatives
 $\psi^{(i,j)}$.
+The coefficients $c_{ij}$ are Gaussian integers, and no
+trigonometric integration is needed.
+Jobs with $m+1-s$ odd are skipped altogether, since the amplitudes
+vanish by [](#thm-roulette-closed).
 This replaces the trigonometric integrals of the older
 implementation (see [](#sie-roulette-old)), and reduces the
 amplitude stage from hours to seconds.
@@ -129,6 +133,14 @@ C++ backend, and evaluated by substitution of the current parameters.
   brute-force `sympy` differentiation (`CosmoSim.Roulettes.sie`):
   the two give identical amplitude formulae, verified numerically
   through order 4.
++ The closed form itself has been verified against the original
+  definition ([](#def-roulette-original)) term by term,
+  symbolically for $m\le 5$ and numerically (by quadrature of the
+  trigonometric integrals $\mathcal{C}_s^{m(k)}$ and
+  $\mathcal{S}_s^{m(k)}$) for $m\le 12$.
++ The `fastsie` output is regression-tested against the published
+  amplitude tables, using the algebraic equivalence test
+  `CosmoSim.Roulettes.ampcompare`.
 + The older implementation needs hours to reach order $m=5$,
   whereas the new one makes orders 10--15 practical;
   see the regression tests under `RegressionTest/amplitudes`.
