@@ -47,13 +47,15 @@ Let $m\ge 0$ and $0\le s\le m+1$ with $m+1-s$ even, and define
 $a_0=(m+1-s)/2$.  Then
 ```{math}
 :label: eq-closed-form
-\alpha_s^m = -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
+\begin{aligned}
+\alpha_s^m &= -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
    \operatorname{Re}\!\left[D_+^s\,\Delta^{a_0}
       \psi^{\mathrm{R}}\right],
-\qquad
-\beta_s^m = -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
+\\
+\beta_s^m &= -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
    \operatorname{Im}\!\left[D_+^s\,\Delta^{a_0}
       \psi^{\mathrm{R}}\right].
+\end{aligned}
 ```
 If $m+1-s$ is odd, then $\alpha_s^m=\beta_s^m=0$.
 
@@ -78,11 +80,13 @@ $$
 $$
 Then
 $$
-\alpha_s^m = -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
+\begin{aligned}
+\alpha_s^m &= -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
    \sum_{i+j=m+1}\operatorname{Re}(c_{ij})\,\psi^{(i,j)},
-\qquad
-\beta_s^m = -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
+\\
+\beta_s^m &= -2^{-m-\delta_{0s}}\binom{m+1}{a_0}
    \sum_{i+j=m+1}\operatorname{Im}(c_{ij})\,\psi^{(i,j)} .
+\end{aligned}
 $$
 :::
 
