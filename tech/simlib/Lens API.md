@@ -29,6 +29,20 @@ usemathjax: true
 + Debugging and diagnostics
     + `std::string Lens::idString() ` returns a string to identify the lens model.
       This is intended for use in debugging output
-+ Caustics and Critical Curves (under construction)
++ Caustics and Critical Curves
     + `double Lens::criticalXi( double phi ) const `
+      returns the critical radius at the global polar angle `phi`
+      (radians), found by bisection on $\det\mathcal{A}=0$ along the
+      ray unless a subclass overrides it with a closed form.
     + `cv::Point2d Lens::caustic( double phi ) const `
+      returns the source-plane image of the critical point at angle
+      `phi`, i.e. the raytrace of `criticalXi(phi)` unless a subclass
+      overrides it with a closed form.
+    + `std::vector<std::vector<cv::Point2d>> Lens::criticalCurves( double extent, int resolution ) const `
+      returns the complete critical curve(s) as polygons, extracted as
+      the zero contour of $\det\mathcal{A}$ on a `resolution` grid
+      covering $[-\texttt{extent},\texttt{extent}]^2$.
+    + `std::vector<std::vector<cv::Point2d>> Lens::causticCurves( double extent, int resolution ) const `
+      returns the caustic(s), i.e. the raytrace image of the critical
+      curve(s) from `criticalCurves()`.
+      See [](#critical-implementation).

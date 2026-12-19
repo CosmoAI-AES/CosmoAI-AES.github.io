@@ -27,9 +27,37 @@ and becomes
   \end{bmatrix}
 ```
 where $(\xi,\phi)$ are the polar coordinates of the normalised
-screen space point $\mathbf{x}$.
-Now the critical curve is given as the points 
-$(\xi_{\mathrm{crit}},\phi)$ given as
+screen space point $\mathbf{x}$ in the frame of the ellipse, i.e.
+with the major axis along the $\xi_1$-axis.
+(This is the canonical orientation $\lambda_L=0$; for a lens at
+orientation $\lambda_L$, the same formulae hold with $\phi$
+replaced by the angle $\phi-\lambda_L$ measured from the major
+axis.  This is the convention used in `SIE::criticalXi()`, which
+takes the global angle as its argument; see also
+[](#math-sie).)
+
+The determinant simplifies remarkably:
+```{math}
+:label: sie-detA
+\begin{split}
+  \det\mathcal{A}
+  &= (1-2\kappa\sin^2\phi)(1-2\kappa\cos^2\phi)
+     - \kappa^2\sin^2(2\phi)
+  \\&= 1 - 2\kappa(\sin^2\phi+\cos^2\phi)
+     + 4\kappa^2\sin^2\phi\,\cos^2\phi
+     - 4\kappa^2\sin^2\phi\,\cos^2\phi
+  \\&= 1 - 2\kappa .
+\end{split}
+```
+This also agrees with the general second-order derivatives of
+[](#lemma-sie-second), from which $\det\mathcal{A}=1-2\kappa$
+follows directly.
+
+Now the critical curve is the solution of $\det\mathcal{A}=0$,
+i.e. of $\kappa=\frac12$.  Solving
+$\sqrt{\xi_1^2+f^2\xi_2^2}=\sqrt{f}\,\xi_0$ for the radius at the
+polar angle $\phi$, the critical curve is given as the points 
+$(\xi_{\mathrm{crit}},\phi)$:
 $$
    \xi_{\mathrm{crit}} =
   \frac{\sqrt{f}\xi_0}{\sqrt{\cos^2\phi+f^2\sin^2\phi}},
@@ -61,8 +89,9 @@ $$
     \qquad
     y = -\sin\lambda_L\cdot\xi_1+\cos\lambda_L\cdot\xi_2 ,
 $$
-and write $\phi' = \phi-\lambda_L$ for the polar angle in this frame
-and $f'=\sqrt{1-f^2}$ as usual.  The critical point at angle $\phi'$
+and write $\phi$ for the global polar angle and
+$\phi' = \phi-\lambda_L$ for the polar angle in this frame;
+$f'=\sqrt{1-f^2}$ as usual.  The critical point at angle $\phi'$
 is
 $$
     \boldsymbol{\theta}_c = \xi_{\mathrm{crit}}(\cos\phi',\sin\phi')

@@ -119,21 +119,48 @@ The **magnification** of an image is given as
   = \frac1{\det\mathcal{A}} = \lambda_-\lambda_+ =
   \frac1{(1-\kappa)^2 - \gamma_+^2 - \gamma_\times^2}
 \end{equation}
+The magnification is the ratio between the solid angle subtended by
+the image and that subtended by the unlensed source.  Since surface
+brightness is conserved (Liouville's theorem), the flux of the image
+exceeds that of the source by the same factor $\mu$.
+Formally, $\mu$ diverges on the critical curve; for an extended
+source the divergence is regularised by the finite source size,
+and images of sources near the critical curve appear as strongly
+magnified, tangentially stretched arcs.
 
-**TODO**
-*What is the significance of this?*
+### Circular Lenses
 
-**TODO** 
-Is this consistent with the inverse magnification given in some sources?
-The **inverse magnification** is
+::: {warning} AI caveat
+This subsection was drafted by an AI agent and has *not* been
+proofread by a human.  The statements have been verified numerically
+for the SIS and Point Mass lenses.
+:::
+
+For a circular lens, the amplification matrix is diagonal in the
+local frame of the radial and tangential directions, with eigenvalues
 \begin{equation}
-   \mu^{-1}(\theta) = \frac{\beta}{\theta}\cdot\frac{d\beta}{d\theta} 
+   \lambda_r = \frac{d\beta}{d\theta}
+   \qquad\text{and}\qquad
+   \lambda_t = \frac{\beta}{\theta}.
 \end{equation}
+Hence the **inverse magnification** is
+\begin{equation}
+   \mu^{-1}(\theta) = \det\mathcal{A}
+   = \frac{\beta}{\theta}\cdot\frac{d\beta}{d\theta},
+\end{equation}
+which is the form given in many texts (e.g. @Congdon_2018).
+This shows that the two formulae are consistent: the product form
+is the special case of $\mu^{-1}=\det\mathcal{A}$ obtained for
+circular lenses.
+The tangential critical curve, where $\beta=0$, is the Einstein
+ring; lenses whose deflection decreases sufficiently fast may
+additionally have a radial critical curve where $d\beta/d\theta=0$.
 
 ## Critical Curves and Caustics
 
-The **critical curve** is defined as the set of points where the map from source to image plane
-breaks down, i.e. when the magnification tends to infinity.
+The **critical curve** is defined as the set of points in the image
+(lens) plane where the map to the source plane becomes singular,
+i.e. where the magnification formally tends to infinity.
 Thus the critical curve is the solution of the equation $\det\mathcal{A}=0$, or
 \begin{equation}
   0 = \lambda_-\lambda_+ = (1-\kappa)^2 - \gamma_+^2 - \gamma_\times^2
@@ -173,10 +200,57 @@ For the SIE, the caustic is a four-cusped, diamond-shaped curve; a
 closed parametric form is given in [](#critical-sie).
 
 ::: {note} Implementation
-The `caustic()` method is implemented for `SIE` (closed form, see
-[](#critical-sie)) and for `SIS`, where it returns the origin because
-the caustic is degenerate.  `SampledPsiFunctionLens` delegates to the
-wrapped analytic lens.  The generic `Lens::caustic()` raises
-`NotImplemented`, so the Point Mass — whose caustic is likewise the
-origin — currently throws instead of returning $(0,0)$.
+The `caustic()` method has a generic implementation on `Lens`,
+evaluating the raytrace equation on the critical point
+(cf. [](#critical-implementation)); `SIE` and `SIS` override it
+with closed forms (the SIS caustic degenerates to the origin).
+This makes the caustic available for every lens model, including
+the Point Mass (degenerate at the origin) and `ClusterLens`.
+`SampledPsiFunctionLens` inherits the generic calculation, which
+operates on its sampled deflection maps.
 :::
+
+## Numerical Evaluation
+
+::: {warning} AI caveat
+This section was drafted by an AI agent as part of a code review,
+based on the generic implementation in `Lens.cpp`, and has *not*
+been proofread by a human.
+:::
+
+Only for the simplest lens models do the critical curve and the
+caustic admit closed forms; in general both have to be computed
+numerically.  The generic approach implemented in CosmoSim
+([](#critical-implementation)) is the following.
+
+1. **The determinant.**  $\det\mathcal{A}$ is evaluated from the
+   second derivatives of $\psi$.
+   Analytic second derivatives are available only for some models,
+   so generically they are approximated by central differences of
+   the deflection $\boldsymbol{\alpha}=\nabla\psi$, e.g.
+   $$
+     \psi_{\theta_1\theta_1}(\boldsymbol{\theta}) \approx
+     \frac{\alpha_1(\theta_1{+}h,\theta_2)-\alpha_1(\theta_1{-}h,\theta_2)}{2h},
+   $$
+   giving $\det\mathcal{A}$ with error $O(h^2)$.
+   The same scheme applies to sampled lenses, where the deflection is
+   read from a tabulated map, provided $h$ is at least the sampling
+   step.
+
+2. **Radial root finding.**  The critical radius in a direction
+   $\phi$ is found by bracketing a sign change of
+   $\det\mathcal{A}$ along the ray
+   $\boldsymbol{\theta}=\xi(\cos\phi,\sin\phi)$ and bisecting.
+   This is the generic implementation of `criticalXi(φ)`; closed
+   forms exist for the SIS, Point Mass, and SIE
+   ([](#critical-sie)).
+
+3. **Contour extraction.**  A single radius per direction is
+   ambiguous where the ray crosses the critical curve more than
+   once, as happens for lens clusters.  The complete curve is
+   therefore extracted as the zero contour of $\det\mathcal{A}$
+   sampled on a grid, and the caustic is obtained by mapping every
+   contour point through the raytrace equation
+   $\boldsymbol{\beta}=\boldsymbol{\theta}-\nabla\psi$.
+   This is the method used for drawing overlays in the simulator
+   GUI.
