@@ -36,13 +36,13 @@ usemathjax: true
       ray unless a subclass overrides it with a closed form.
     + `cv::Point2d Lens::caustic( double phi ) const `
       returns the source-plane image of the critical point at angle
-      `phi`, i.e. the raytrace of `criticalXi(phi)` unless a subclass
-      overrides it with a closed form.
-    + `std::vector<std::vector<cv::Point2d>> Lens::criticalCurves( double extent, int resolution ) const `
-      returns the complete critical curve(s) as polygons, extracted as
-      the zero contour of $\det\mathcal{A}$ on a `resolution` grid
-      covering $[-\texttt{extent},\texttt{extent}]^2$.
-    + `std::vector<std::vector<cv::Point2d>> Lens::causticCurves( double extent, int resolution ) const `
-      returns the caustic(s), i.e. the raytrace image of the critical
-      curve(s) from `criticalCurves()`.
+      `phi`; implemented as a closed form for `SIE` and `SIS`.
+    + `double Lens::psiXXvalue( double x, double y ) const `
+    + `double Lens::psiXYvalue( double x, double y ) const `
+    + `double Lens::psiYYvalue( double x, double y ) const `
+      evaluate the second derivatives of $\psi$, implemented for
+      every lens model.
+    + `double Lens::detA( double x, double y ) const `
+      evaluates $\det\mathcal{A}(x,y)$ from the second derivatives;
+      the critical curve is its zero contour.
       See [](#critical-implementation).

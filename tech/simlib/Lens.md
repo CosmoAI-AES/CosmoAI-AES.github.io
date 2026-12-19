@@ -50,30 +50,27 @@ of $\psi$, using a differentiation filter.  This makes it an alternative
 approach for lenses where analytic differentiation is difficult, and an
 independent test where analytic derivatives have been implemented.
 
-Note that `SampledPsiFunctionLens` uses the generic
-implementation of `caustic()` and `criticalXi()` inherited from
-`Lens`, which operates on the sampled deflection maps with a
-finite-difference step tied to the sampling step of the $\psi$
-map.  This makes the sampled lens a genuinely independent
-alternative to the analytic lens, also for the critical curves
-and caustics (see [](#critical-implementation)).
+Note that `SampledPsiFunctionLens` still delegates `caustic()` and
+`criticalXi()` to the wrapped analytic lens.  This should probably be
+changed to use the generic calculation on the sampled derivative
+maps (second derivatives are now available via
+`SampledLens::updateDerivatives()`).
+(**TODO**)
 
 ## Critical Curves and Caustics
 
 ::: {warning} AI caveat
 This section was drafted by an AI agent as part of a code review,
 based on reading the source code (`Lens.cpp`, `SIE.cpp`, `SIS.cpp`,
-`PointMass.cpp`, `SampledPsiFunctionLens.cpp`), and has *not* been
+`PointMass.cpp`, `SampledPsiFunctionLens.cpp`) on the
+`fix/233/criticalxi` branch (PR #249), and has *not* been
 proofread by a human.
 :::
 
 `criticalXi(φ)` returns the radius of the critical curve at the global
 polar angle `φ`, and `caustic(φ)` the corresponding caustic point; both
 are used for overlay drawing in the GUI/simulator
-(`SimulatorModel::drawCritical()`/`drawCaustics()`).  In addition,
-`criticalCurves()` and `causticCurves()` return the complete curves
-for drawing, extracted as zero contours of
-$\det\mathcal{A}$ (see [](#critical-implementation)).
+(`SimulatorModel::drawCritical()`/`drawCaustics()`).
 
 + `SIE` overrides `criticalXi()` and `caustic()` with closed forms (see
   [](#critical-sie)); the caustic is the parametric image of the
@@ -81,12 +78,13 @@ $\det\mathcal{A}$ (see [](#critical-implementation)).
 + `SIS` overrides both: the critical curve is the circle of radius
   $\xi_0$ and the caustic degenerates to the origin, so `caustic()`
   returns (0,0).
-+ `PointMass` overrides `criticalXi()` (Einstein radius); its caustic
-  is likewise degenerate at the origin, which it obtains from the
-  generic `caustic()`.
-+ The generic `Lens` implementations solve $\det\mathcal{A}=0$
-  numerically (finite differences of the deflection and bisection
-  along the ray, see [](#chapter-critical)); `caustic(φ)` evaluates the
-  raytrace equation on the critical point.  Hence `ClusterLens` gets
-  correct critical curves and caustics without any overrides, and
-  `SampledPsiFunctionLens` computes both from its own sampled maps.
++ `PointMass` overrides `criticalXi()` (Einstein radius) but not
+  `caustic()`, which therefore raises `NotImplemented` even though the
+  caustic is likewise degenerate at the origin.
++ The generic `Lens::criticalXi()` solves $\det\mathcal{A}=0$
+  by bisection along the ray, using the per-lens second
+  derivatives (`psiXXvalue()`, `psiXYvalue()`, `psiYYvalue()`)
+  combined by `detA()` (see [](#critical-implementation)).
+  Hence `ClusterLens` gets correct critical curves without any
+  overrides.  A generic `caustic()` is still missing, so no
+  cluster caustic is available.

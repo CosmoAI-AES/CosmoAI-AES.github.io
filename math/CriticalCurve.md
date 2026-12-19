@@ -200,22 +200,20 @@ For the SIE, the caustic is a four-cusped, diamond-shaped curve; a
 closed parametric form is given in [](#critical-sie).
 
 ::: {note} Implementation
-The `caustic()` method has a generic implementation on `Lens`,
-evaluating the raytrace equation on the critical point
-(cf. [](#critical-implementation)); `SIE` and `SIS` override it
-with closed forms (the SIS caustic degenerates to the origin).
-This makes the caustic available for every lens model, including
-the Point Mass (degenerate at the origin) and `ClusterLens`.
-`SampledPsiFunctionLens` inherits the generic calculation, which
-operates on its sampled deflection maps.
+The `caustic()` method is implemented for `SIE` (closed form, see
+[](#critical-sie)) and for `SIS`, where it returns the origin because
+the caustic is degenerate.  The generic `Lens::caustic()` raises
+`NotImplemented`, so the Point Mass — whose caustic is likewise the
+origin — currently throws instead of returning $(0,0)$, and no
+cluster caustic is available.
 :::
 
 ## Numerical Evaluation
 
 ::: {warning} AI caveat
 This section was drafted by an AI agent as part of a code review,
-based on the generic implementation in `Lens.cpp`, and has *not*
-been proofread by a human.
+based on the generic implementation in `Lens.cpp` (PR #249,
+issue #233), and has *not* been proofread by a human.
 :::
 
 Only for the simplest lens models do the critical curve and the
@@ -224,33 +222,27 @@ numerically.  The generic approach implemented in CosmoSim
 ([](#critical-implementation)) is the following.
 
 1. **The determinant.**  $\det\mathcal{A}$ is evaluated from the
-   second derivatives of $\psi$.
-   Analytic second derivatives are available only for some models,
-   so generically they are approximated by central differences of
-   the deflection $\boldsymbol{\alpha}=\nabla\psi$, e.g.
+   second derivatives of $\psi$,
    $$
-     \psi_{\theta_1\theta_1}(\boldsymbol{\theta}) \approx
-     \frac{\alpha_1(\theta_1{+}h,\theta_2)-\alpha_1(\theta_1{-}h,\theta_2)}{2h},
+     \det\mathcal{A} =
+       (1-\psi_{\theta_1\theta_1})(1-\psi_{\theta_2\theta_2})
+       - \psi_{\theta_1\theta_2}^2 ,
    $$
-   giving $\det\mathcal{A}$ with error $O(h^2)$.
-   The same scheme applies to sampled lenses, where the deflection is
-   read from a tabulated map, provided $h$ is at least the sampling
-   step.
+   which every lens model provides:  analytic closed forms where
+   they are known (SIS, Point Mass, SIE; see [](#critical-sie)),
+   sums over the members for a cluster, and Sobel-filtered
+   derivative maps for the sampled lenses, with the discretisation
+   error inherent to the tabulated potential.
 
 2. **Radial root finding.**  The critical radius in a direction
    $\phi$ is found by bracketing a sign change of
    $\det\mathcal{A}$ along the ray
-   $\boldsymbol{\theta}=\xi(\cos\phi,\sin\phi)$ and bisecting.
+   $\boldsymbol{\theta}=\xi(\cos\phi,\sin\phi)$ and bisecting to
+   the innermost zero.  For singular lens models
+   $\det\mathcal{A} < 0$ near the centre and
+   $\det\mathcal{A} \to 1$ at infinity, so a sign change exists
+   whenever the ray crosses the critical curve; rays that do not
+   cross it correspond to sources away from any critical curve.
    This is the generic implementation of `criticalXi(φ)`; closed
    forms exist for the SIS, Point Mass, and SIE
    ([](#critical-sie)).
-
-3. **Contour extraction.**  A single radius per direction is
-   ambiguous where the ray crosses the critical curve more than
-   once, as happens for lens clusters.  The complete curve is
-   therefore extracted as the zero contour of $\det\mathcal{A}$
-   sampled on a grid, and the caustic is obtained by mapping every
-   contour point through the raytrace equation
-   $\boldsymbol{\beta}=\boldsymbol{\theta}-\nabla\psi$.
-   This is the method used for drawing overlays in the simulator
-   GUI.
