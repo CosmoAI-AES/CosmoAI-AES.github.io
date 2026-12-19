@@ -34,6 +34,12 @@ usemathjax: true
       returns the critical radius at the global polar angle `phi`
       (radians), found by bisection on $\det\mathcal{A}=0$ along the
       ray unless a subclass overrides it with a closed form.
+    + `std::vector<std::vector<cv::Point2d>> Lens::criticalCurves( double extent, int resolution ) const `
+      returns the complete critical curve(s) as closed polygons,
+      extracted as zero contours of $\det\mathcal{A}$ on a grid
+      covering $[-\texttt{extent},\texttt{extent}]^2$ and refined to
+      sub-grid accuracy; captures multiple crossings per ray and
+      disjoint curves.
     + `cv::Point2d Lens::caustic( double phi ) const `
       returns the source-plane image of the critical point at angle
       `phi`; implemented as a closed form for `SIE` and `SIS`.

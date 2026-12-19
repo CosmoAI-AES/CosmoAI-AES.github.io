@@ -52,9 +52,11 @@ im = imsim.getAnnotated()
 csimg.imshow( im,  "Annotated image" )
 ```
 
-The critical curve is shown in white and the convergence ring in blue.
-The green point is the centre of light.  In machine learning we would
-translate the image to centre it on the centre of image.
+The critical curve is drawn in dark yellow (RGB 128, 128, 64) and the
+convergence ring in blue.  The red point is the centre of light.  In
+machine learning we would translate the image to centre it on the
+centre of image.  All the annotation colours are configurable,
+as shown below.
 We can also get the exact co-ordinates of this centre.
 
 ```{code-cell} ipython3

@@ -50,12 +50,13 @@ of $\psi$, using a differentiation filter.  This makes it an alternative
 approach for lenses where analytic differentiation is difficult, and an
 independent test where analytic derivatives have been implemented.
 
-Note that `SampledPsiFunctionLens` still delegates `caustic()` and
-`criticalXi()` to the wrapped analytic lens.  This should probably be
-changed to use the generic calculation on the sampled derivative
-maps (second derivatives are now available via
-`SampledLens::updateDerivatives()`).
-(**TODO**)
+Note that `SampledPsiFunctionLens` computes `criticalXi()` and
+`criticalCurves()` generically from its own sampled maps, keeping
+the sampled model an independent alternative to the analytic lens
+also for the critical curves (see [](#critical-implementation)).
+The `caustic()` method still delegates to the wrapped analytic lens;
+this should probably be changed to the generic calculation on the
+sampled maps as well. (**TODO**)
 
 ## Co-ordinate Conventions
 
@@ -116,8 +117,10 @@ proofread by a human.
 :::
 
 `criticalXi(φ)` returns the radius of the critical curve at the global
-polar angle `φ`, and `caustic(φ)` the corresponding caustic point; both
-are used for overlay drawing in the GUI/simulator
+polar angle `φ`, and `caustic(φ)` the corresponding caustic point.
+`criticalCurves()` returns the complete critical curve(s) as closed
+polygons, capturing multiple crossings per ray and disjoint curves.
+The curves are used for overlay drawing in the GUI/simulator
 (`SimulatorModel::drawCritical()`/`drawCaustics()`).
 
 + `SIE` overrides `criticalXi()` and `caustic()` with closed forms (see
@@ -130,9 +133,14 @@ are used for overlay drawing in the GUI/simulator
   `caustic()`, which therefore raises `NotImplemented` even though the
   caustic is likewise degenerate at the origin.
 + The generic `Lens::criticalXi()` solves $\det\mathcal{A}=0$
-  by bisection along the ray, using the per-lens second
+  by bisection along the ray, and `criticalCurves()` extracts the
+  zero contours of $\det\mathcal{A}$, both using the per-lens second
   derivatives (`psiXXvalue()`, `psiXYvalue()`, `psiYYvalue()`)
   combined by `detA()` (see [](#critical-implementation)).
-  Hence `ClusterLens` gets correct critical curves without any
-  overrides.  A generic `caustic()` is still missing, so no
-  cluster caustic is available.
+  Hence `ClusterLens` gets correct critical curves, also where a
+  single radius per direction is ambiguous, without any overrides.
+  A generic `caustic()` is still missing, so no cluster caustic is
+  available.
++ `SampledPsiFunctionLens` computes the critical curve from its own
+  maps (to within the sampling step); the caustic still delegates
+  to the wrapped analytic lens.

@@ -45,9 +45,14 @@ polar coordinates.
 The `Lens::criticalXi( double phi )` method returns $r$ for
 a given $\phi$ (`phi` in radians); the critical curve can be
 drawn by plotting these points.
+The `Lens::criticalCurves( double extent, int resolution )` method
+returns the complete curve(s) as closed polygons, and handles the
+cases where a single radius per direction is not enough:  a ray
+may cross the critical curve more than once, and a cluster may
+have several disjoint curves.
 
-The `Lens` superclass provides a generic implementation, and
-subclasses override it with closed forms where this is possible.
+The `Lens` superclass provides generic implementations, and
+subclasses override them with closed forms where this is possible.
 
 ## The Generic Implementation
 
@@ -77,6 +82,22 @@ issue #233:
    whenever the ray crosses the critical curve.  Rays that do not
    cross the curve (e.g. between the members of a sparse cluster)
    raise `std::runtime_error`.
+
+3. **Contour extraction.**  `criticalCurves(extent,resolution)`
+   samples $\det\mathcal{A}$ on a grid covering
+   $[-\texttt{extent},\texttt{extent}]^2$, extracts the boundary
+   contours of the negative-determinant region, and refines every
+   contour point to the zero of $\det\mathcal{A}$ by bisection
+   along the local radial direction, giving sub-grid accuracy.
+   This captures every branch of the critical curve also when a
+   ray from the origin crosses it more than once.  It is the
+   method used for the overlays drawn by the simulator.
+
+For the sampled lenses, `psiSampleStep()` and
+`psiSampleExtent()` keep the search inside the sampled map and
+beyond the noise of the tabulated potential (the determinant is
+not meaningful at radii smaller than a few sampling steps); the
+accuracy of the critical curve is then about one sampling step.
 
 ## Closed Forms for Analytic Lenses
 

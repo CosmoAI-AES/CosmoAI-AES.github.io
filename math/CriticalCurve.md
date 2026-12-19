@@ -246,3 +246,13 @@ numerically.  The generic approach implemented in CosmoSim
    This is the generic implementation of `criticalXi(φ)`; closed
    forms exist for the SIS, Point Mass, and SIE
    ([](#critical-sie)).
+
+3. **Contour extraction.**  A single radius per direction is
+   ambiguous where the ray crosses the critical curve more than
+   once, as happens for lens clusters.  The complete curve is
+   therefore extracted as the boundary of the negative-determinant
+   region on a grid, with every contour point refined to the zero
+   of $\det\mathcal{A}$ by bisection along the local radial
+   direction (sub-grid accuracy).  This is the generic
+   implementation of `criticalCurves()` and the method used for
+   drawing overlays in the simulator GUI.
