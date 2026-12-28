@@ -65,10 +65,10 @@ Then
 $$
 \begin{aligned}
 \alpha_s^m &= -2^{-m-\delta_{0s}}\binom{m+1}{a^-}
-   \sum_{i+j=m+1}\operatorname{Re}(c_{ij})\,\partial_1^i\partial_2^j\psi^{\mathrm{R}},
+   \sum_{i+j=m+1}\operatorname{Re}(c_{ij})\cdot\partial_1^i\partial_2^j\psi^{\mathrm{R}},
 \\
 \beta_s^m &= -2^{-m-\delta_{0s}}\binom{m+1}{a^-}
-   \sum_{i+j=m+1}\operatorname{Im}(c_{ij})\,\psi^{(i,j)} .
+   \sum_{i+j=m+1}\operatorname{Im}(c_{ij})\cdot\partial_1^i\partial_2^j\psi^{\mathrm{R}}.
 \end{aligned}
 $$
 :::
