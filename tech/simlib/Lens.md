@@ -85,28 +85,21 @@ an OpenCV function it has to be swapped explicitly; cf. the
 `SimulatorModel::distort()` use the (row, col) convention
 consistently and correctly.
 
-**The sampled maps are stored transposed.**  They are written and
-read through `Mat::at(Point)`, which reads the `cv::Point` as
-(col, row) and thus transposes the (row, col) pair from
-`imageCoordinate()`: element $[r][c]$ of the maps holds the value
-at $(x, y) = (r - \mathtt{cols}/2,\ \mathtt{rows}/2 - c)$.  All the
-`SampledLens` accessors share the transposing access, so the
-pipeline is self-consistent and the public API is Cartesian, but
-any OpenCV image operation applied directly to the maps
-(`imshow`, `resize`, `findContours`, ...) sees the lens plane
-transposed and mirrored.  Two further consequences:
+**The sampled maps use the natural image orientation.**  They are
+written at explicit (row, col) indices, so element $[r][c]$ of the
+maps holds the value at
+$(x, y) = (c - \mathtt{cols}/2,\ \mathtt{rows}/2 - r)$ — $x$ runs
+along the columns and $y$ is mirrored along the rows, like the
+display images.  Two consequences:
 
-+ `gradient()` (simaux) differentiates along the transposed
-  axes: its **first** output is $\partial\psi/\partial y$ and its
-  second is $\partial\psi/\partial x$, with scales compensating
++ `gradient()` (simaux) returns $\partial\psi/\partial x$ first
+  and $\partial\psi/\partial y$ second, with scales compensating
   the Sobel normalisation and the mirroring of the $y$ axis.
-+ The first-derivative members of `SampledLens` are named the
-  opposite way round: `psiX` holds $\partial\psi/\partial y$ and
-  `psiY` holds $\partial\psi/\partial x$ (cf.
-  `updateDerivatives()`); the accessors `psiXvalue()` and
-  `psiYvalue()` compensate by reading the opposite member, so the
-  API is correct.  The second-derivative members (`psiXX`,
-  `psiXY`, `psiYY`) hold the derivatives their names say.
++ Every derivative member of `SampledLens` holds the derivative
+  its name says (`psiX` is $\partial\psi/\partial x$ and `psiY`
+  is $\partial\psi/\partial y$, cf. `updateDerivatives()`), and
+  the accessors read at the (row, col) pixel from
+  `imageCoordinate()`, so the public API is Cartesian throughout.
 
 The Python helper `CosmoSim.Image.imageCoordinate()` returns the
 pixel indices as **(column, row)**, as the OpenCV Python drawing
