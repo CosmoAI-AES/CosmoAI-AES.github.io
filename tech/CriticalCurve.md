@@ -50,6 +50,11 @@ returns the complete curve(s) as closed polygons, and handles the
 cases where a single radius per direction is not enough:  a ray
 may cross the critical curve more than once, and a cluster may
 have several disjoint curves.
+The `Lens::caustic( double phi )` method returns the caustic point
+in the direction $\phi$, i.e. the source-plane image of the
+critical point, and `Lens::causticCurves( double extent,
+int resolution )` returns the complete caustic curve(s) as the
+image of the critical polygons under the lens equation.
 
 The `Lens` superclass provides generic implementations, and
 subclasses override them with closed forms where this is possible.
@@ -93,11 +98,29 @@ issue #233:
    ray from the origin crosses it more than once.  It is the
    method used for the overlays drawn by the simulator.
 
+4. **Caustics.**  `caustic(φ)` maps the critical point from
+   `criticalXi(φ)` through the lens equation,
+   $\boldsymbol\eta = \boldsymbol\xi - \nabla\psi(\boldsymbol\xi)$,
+   and `causticCurves()` does the same for every vertex of the
+   critical polygons; both are generic over every lens model with
+   potential derivatives.  `SIE` and `SIS` override `caustic()`
+   with closed forms (the `SIS` override returns the exact origin
+   of the degenerate caustic); the axisymmetric lenses have a point
+   caustic, which the drawing marks as a single pixel.
+
 For the sampled lenses, `psiSampleStep()` and
 `psiSampleExtent()` keep the search inside the sampled map and
 beyond the noise of the tabulated potential (the determinant is
 not meaningful at radii smaller than a few sampling steps); the
 accuracy of the critical curve is then about one sampling step.
+A critical curve lying entirely inside the central cut-out cannot
+be resolved; the boundary of the cut-out itself is recognised and
+discarded rather than returned as a curve.  The contour points
+are refined along the local radial direction only where the
+determinant changes sign along it; because the sampled determinant
+is piecewise constant (one value per map cell), the refined
+positions are sub-grid, but the determinant at the refined points
+is of the order of the cell-to-cell jump rather than zero.
 
 ## Closed Forms for Analytic Lenses
 

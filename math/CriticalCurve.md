@@ -200,12 +200,17 @@ For the SIE, the caustic is a four-cusped, diamond-shaped curve; a
 closed parametric form is given in [](#critical-sie).
 
 ::: {note} Implementation
-The `caustic()` method is implemented for `SIE` (closed form, see
-[](#critical-sie)) and for `SIS`, where it returns the origin because
-the caustic is degenerate.  The generic `Lens::caustic()` raises
-`NotImplemented`, so the Point Mass — whose caustic is likewise the
-origin — currently throws instead of returning $(0,0)$, and no
-cluster caustic is available.
+The `caustic()` method has a generic implementation on `Lens`: the
+critical point in the direction $\phi$ is found with `criticalXi()`
+and mapped through the lens equation, so every lens model with
+potential derivatives has a caustic.  `SIE` overrides it with the
+closed form of [](#critical-sie), and `SIS` overrides it to return
+the origin of the degenerate caustic — the override guarantees the
+exact $(0,0)$, where the generic path leaves rounding noise of
+order $10^{-16}$.  The Point Mass caustic is likewise the origin,
+returned by the generic implementation, and cluster caustics follow
+from the same generic path; the complete caustic curves are
+available as `causticCurves()`.
 :::
 
 ## Numerical Evaluation
@@ -256,3 +261,17 @@ numerically.  The generic approach implemented in CosmoSim
    direction (sub-grid accuracy).  This is the generic
    implementation of `criticalCurves()` and the method used for
    drawing overlays in the simulator GUI.
+
+For the sampled lenses, both the radial search and the contour
+extraction are confined to the sampled map: a few sampling steps
+around the centre, where the tabulated determinant is noise, are
+excluded, and a critical curve lying entirely inside this cut-out
+cannot be resolved (the boundary of the cut-out itself is
+recognised and discarded rather than returned as a curve).  The
+accuracy of a resolved critical curve is then about one sampling
+step.  The contour points are refined along the local radial
+direction where the determinant changes sign along it; since the
+sampled determinant is piecewise constant (one value per map
+cell), the refined positions are sub-grid, but the determinant at
+the refined points is of the order of the cell-to-cell jump rather
+than zero.

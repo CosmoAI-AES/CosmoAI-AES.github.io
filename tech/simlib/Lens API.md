@@ -42,7 +42,14 @@ usemathjax: true
       disjoint curves.
     + `cv::Point2d Lens::caustic( double phi ) const `
       returns the source-plane image of the critical point at angle
-      `phi`; implemented as a closed form for `SIE` and `SIS`.
+      `phi`; the base implementation maps the critical point through
+      the lens equation, and `SIE` and `SIS` override it with closed
+      forms.  Raises `std::runtime_error` on rays that do not cross
+      the critical curve.
+    + `std::vector<std::vector<cv::Point2d>> Lens::causticCurves( double extent, int resolution ) const `
+      returns the complete caustic curve(s) as closed polygons: the
+      image of the critical curve(s) from `criticalCurves()` under the
+      lens equation, generic over all lens models.
     + `double Lens::psiXXvalue( double x, double y ) const `
     + `double Lens::psiXYvalue( double x, double y ) const `
     + `double Lens::psiYYvalue( double x, double y ) const `
