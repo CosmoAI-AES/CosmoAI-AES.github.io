@@ -60,6 +60,5 @@ usemathjax: true
       the critical curve is its zero contour.
       See [](#critical-implementation).
 + All the potential and derivative functions take Cartesian
-  $(x, y)$ positions; image indexing is (row, col), and the
-  sampled maps are stored transposed internally.  See the
+  $(x, y)$ positions; image indexing is (row, col).  See the
   co-ordinate conventions in [Lens Models](./Lens).
