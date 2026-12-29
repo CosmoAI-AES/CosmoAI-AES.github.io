@@ -57,6 +57,61 @@ maps (second derivatives are now available via
 `SampledLens::updateDerivatives()`).
 (**TODO**)
 
+## Co-ordinate Conventions
+
+Two «natural» conventions meet in the code, and a third one is
+imposed by OpenCV:
+
+1. **Cartesian $(x, y)$** — horizontal co-ordinate first.  This is
+   the convention of the mathematical models and of the entire
+   public lens API: `psiValue()`, `psiXvalue()`, `psiXXvalue()`,
+   `getXi()`, `criticalXi()`, `caustic()`, ... all take and return
+   Cartesian positions, and the analytic lens models are written
+   in Cartesian co-ordinates.
+2. **(row, col) = (i, j)** — row first, as image arrays are
+   conventionally indexed (and as `cv::Mat::at(i, j)` reads its
+   two integer arguments).
+3. **`cv::Point` = (x, y) = (col, row)** — OpenCV reads a
+   `cv::Point` as horizontal first, both in `Mat::at(Point)` and
+   in the drawing functions (`cv::circle` etc.).
+
+`imageCoordinate()` and `pointCoordinate()` (simaux) convert
+between (1) and (2) and pack the (row, col) pair into a
+`cv::Point2d` as `(.x, .y) = (row, col)` — the *opposite* of the
+OpenCV `cv::Point` reading (3).  Whenever such a pair is handed to
+an OpenCV function it has to be swapped explicitly; cf. the
+`origo = Point2d( origo.y, origo.x )` step in
+`SimulatorModel::maskImage()`.  `RaytraceModel::distort()` and
+`SimulatorModel::distort()` use the (row, col) convention
+consistently and correctly.
+
+**The sampled maps are stored transposed.**  They are written and
+read through `Mat::at(Point)`, which reads the `cv::Point` as
+(col, row) and thus transposes the (row, col) pair from
+`imageCoordinate()`: element $[r][c]$ of the maps holds the value
+at $(x, y) = (r - \mathtt{cols}/2,\ \mathtt{rows}/2 - c)$.  All the
+`SampledLens` accessors share the transposing access, so the
+pipeline is self-consistent and the public API is Cartesian, but
+any OpenCV image operation applied directly to the maps
+(`imshow`, `resize`, `findContours`, ...) sees the lens plane
+transposed and mirrored.  Two further consequences:
+
++ `gradient()` (simaux) differentiates along the transposed
+  axes: its **first** output is $\partial\psi/\partial y$ and its
+  second is $\partial\psi/\partial x$, with scales compensating
+  the Sobel normalisation and the mirroring of the $y$ axis.
++ The first-derivative members of `SampledLens` are named the
+  opposite way round: `psiX` holds $\partial\psi/\partial y$ and
+  `psiY` holds $\partial\psi/\partial x$ (cf.
+  `updateDerivatives()`); the accessors `psiXvalue()` and
+  `psiYvalue()` compensate by reading the opposite member, so the
+  API is correct.  The second-derivative members (`psiXX`,
+  `psiXY`, `psiYY`) hold the derivatives their names say.
+
+The Python helper `CosmoSim.Image.imageCoordinate()` returns the
+pixel indices as **(column, row)**, as the OpenCV Python drawing
+functions expect — the opposite order of its C++ namesake.
+
 ## Critical Curves and Caustics
 
 ::: {warning} AI caveat

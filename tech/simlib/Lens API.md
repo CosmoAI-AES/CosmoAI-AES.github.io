@@ -46,3 +46,7 @@ usemathjax: true
       evaluates $\det\mathcal{A}(x,y)$ from the second derivatives;
       the critical curve is its zero contour.
       See [](#critical-implementation).
++ All the potential and derivative functions take Cartesian
+  $(x, y)$ positions; image indexing is (row, col), and the
+  sampled maps are stored transposed internally.  See the
+  co-ordinate conventions in [Lens Models](./Lens).
