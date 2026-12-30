@@ -107,6 +107,26 @@ plt.axis("off")
 We barely see the tiny source which sits on the $x$-axis.
 We could remove the axis cross to see it better.
 
+The source image can be annotated with the caustics.
+The caustics live in the source plane, so this is where they belong,
+and they are drawn on the source image through the generic
+`causticCurves` machinery, using the same mask-and-overlay mechanism
+as the critical curve on the distorted image.
+The curve is anti-aliased, and degenerate point caustics,
+such as the point caustic of the SIS, are marked as a single pixel.
+The colour is given as a (B, G, R) tuple in the OpenCV convention.
+
+```{code-cell} ipython3
+im = imsim.getActualImage( caustics=(0,0,255) )
+csimg.drawAxes( im )
+plt.imshow( im )
+plt.title( "The source with caustics in red" )
+plt.axis("off")
+```
+
+The caustic of the SIE lens is a tilted astroid, reflecting the
+ellipticity and orientation of the lens.
+
 ## Cropping
 
 Generally, we use an oversized image for calculation, and then crop it down
@@ -132,7 +152,11 @@ plt.axis("off")
 
 ## Closure
 
-Annotation is work in process, as we mentioned.  Stay tuned.
+Annotation of both images is now available.
+The distorted image can be annotated with the critical curve,
+the centre of light, the convergence ring, and the actual source
+position, and the source image with the caustics.
+The colour of each annotation is configurable, as shown above.
 
 ```{code-cell} ipython3
 
